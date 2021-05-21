@@ -109,6 +109,7 @@ export default {
             }
         },
         handleBilling() {
+            const order =  this.order
             if (!this.order.paymentMethod) {
                 this.validateErrors = 'Change payment method'
                 return false
@@ -120,7 +121,7 @@ export default {
             }).then(res => {
                 this.resetMethods()
                 this.resetOrder()
-                this.$router.push(`/${this.language.lang}/thank-you`)
+                this.$router.push(`/${this.language.lang}/thank-you?order=${order._id}`)
             })
         }
     }

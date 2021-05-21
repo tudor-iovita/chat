@@ -2,22 +2,29 @@
     <main class="thank-you-area">
         <v-container class="text-center">
             <v-row>
-                <v-col>
-                    <h2>Thank You</h2>
+                <v-col v-if="order">
+                    <h2>Thank you for your order #{{ order._id }}</h2>
                 </v-col>
             </v-row>
             <v-row>
-                <v-col>
-                    <h3>For your order</h3>
+                <v-col v-if="order">
+                    <h3>Your Order:</h3>
                 </v-col>
             </v-row>
             <v-divider></v-divider>
-            <v-row>
-                <v-col><br>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquam aliquid atque autem dolore ex
-                        excepturi maiores molestias nemo nulla obcaecati pariatur quasi qui quod reiciendis rerum sit
-                        veniam vitae, voluptas.</p>
-                </v-col>
+            <v-row v-if="orderServices">
+                    <v-list-item two-line v-for="(service, index) in orderServices" :key="index">
+                        <v-list-item-content>
+                            <v-list-item-title>
+                                <strong>#{{ index + 1 }}</strong>
+                                {{ service.service.translation.name }}
+                            </v-list-item-title>
+                            <v-list-item-subtitle>
+                                <strong>Qty:</strong> {{ service.qty }} |
+                                <strong>Price:</strong> {{ service.service.price }} EUR
+                            </v-list-item-subtitle>
+                        </v-list-item-content>
+                    </v-list-item>
             </v-row>
             <v-row>
                 <v-col v-if="order">
@@ -44,13 +51,39 @@
 
 <script>
 import { mapGetters } from 'vuex'
+import cartApi from '@/api/cartApi'
 
 export default {
+    data() {
+        return {
+            order: null,
+            orderServices: null
+        }
+    },
     computed: mapGetters({
         language: 'getLanguage',
-        cart: 'cart/getCart',
-        order: 'cart/getOrder',
-    })
+        allServices: 'getAllServices'
+    }),
+    mounted() {
+        const orderId = this.$route.query.order
+        cartApi.getOrder(orderId, response => {
+            this.order = response
+            this.getOrderServices()
+        })
+    },
+    methods: {
+        getOrderServices() {
+            this.orderServices = this.order.services.map(item => {
+                const arr = {
+                    id: item._id,
+                    qty: item.qty,
+                    service: '',
+                }
+                arr.service = this.allServices.find(service => service.id == item.serviceId)
+                return arr
+            })
+        }
+    }
 }
 </script>
 

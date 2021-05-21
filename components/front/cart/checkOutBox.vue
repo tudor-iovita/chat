@@ -5,7 +5,7 @@
         lazy-validation
         v-model="form.valid"
     >
-        <v-row>
+        <v-row class="minimize-row">
             <v-col class="col-md-12">
                 <h4>User Info:</h4>
             </v-col>
@@ -171,5 +171,10 @@ export default {
 
 .v-form {
     width: 100%;
+}
+@media (min-width: 991px) {
+    .minimize-row{
+        width: 97%;
+    }
 }
 </style>

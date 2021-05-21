@@ -60,7 +60,7 @@
                             <v-col class="col-md-4 cart-summary">
                                 <cartSummary step="1" btnTitle="Continue to checkout"/>
                             </v-col>
-                            <v-col>
+                            <v-col class="accept-payments">
                                 <p><b>We accept:</b></p>
                                 <img class="cards-img" src="/cards-img.png" alt="">
                             </v-col>
@@ -78,7 +78,7 @@
                             <v-col cols="12" md="4" sm="12" xs="12" class="cart-summary">
                                 <cartSummary step="2" btnTitle="Continue to payment"/>
                             </v-col>
-                            <v-col>
+                            <v-col class="accept-payments">
                                 <p><b>We accept:</b></p>
                                 <img class="cards-img" src="/cards-img.png" alt="">
                             </v-col>
@@ -89,13 +89,15 @@
                 <v-stepper-content step="3">
                     <v-container>
                         <v-row>
-                            <v-col class="col-md-8 cart-box">
+                            <v-col cols="12" md="8" sm="12" xs="12" class="cart-box">
                                 <paymentBox />
-                                <p><b>We accept:</b></p>
-                                <img class="cards-img" src="/cards-img.png" alt="">
                             </v-col>
                             <v-col class="col-md-4 cart-summary">
                                 <cartSummary step="3" btnTitle="Pay"/>
+                            </v-col>
+                            <v-col class="accept-payments">
+                                <p><b>We accept:</b></p>
+                                <img class="cards-img" src="/cards-img.png" alt="">
                             </v-col>
                         </v-row>
                     </v-container>
@@ -174,6 +176,9 @@ export default {
 }
 .cards-img {
     max-width: 300px;
+}
+.accept-payments{
+    margin: 15px;
 }
 
 @media (max-width: 991px) {

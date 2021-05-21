@@ -7,10 +7,9 @@ const actions = require('./services/ActionService')()
 const cron = require('node-cron')
 let loading = false
 
-cron.schedule('*/20 * * * * *', async () => {
+cron.schedule('*/35 * * * * *', async () => {
     if (!loading) {
         loading = true
-        console.log('20 seconds cron...')
         await actions.setOfflineUsers()
         await io.emit('pingUsers')
 
@@ -27,10 +26,8 @@ const m = (name, text, id) => ({name, text, id})
 io.on('connection', socket => {
 
     socket.on('pingUsers', async () => {
-        console.log(loading)
         if (!loading) {
             loading = true
-            console.log('refresh cron...')
             await actions.setOfflineUsers()
             await io.emit('pingUsers')
 
