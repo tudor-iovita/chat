@@ -7,7 +7,7 @@ const actions = require('./services/ActionService')()
 const cron = require('node-cron')
 let loading = false
 
-cron.schedule('*/35 * * * * *', async () => {
+cron.schedule('*/45 * * * * *', async () => {
     if (!loading) {
         loading = true
         await actions.setOfflineUsers()
@@ -82,7 +82,6 @@ io.on('connection', socket => {
         socket.broadcast.to(userId).emit('refreshCart')
     })
 
-
     // Start: employee create a room
     socket.on('employeeJoined', (data, cb) => {
         socket.join(data.roomId)
@@ -107,23 +106,6 @@ io.on('connection', socket => {
     socket.on('updateActiveRooms', async data => {
         io.emit('reloadEmployeeList', data)
     })
-
-    // Create an send a message
-    // socket.on('createMessage', (data, cb) => {
-    //     if (!data.text) {
-    //         return cb('The text cannot be empty')
-    //     }
-    //
-    //     if (data.user && data.room) {
-    //         const res = {
-    //             message: data.message,
-    //             simpleMessage: m(data.user.name, data.text, data.user._id),
-    //         }
-    //
-    //         io.to(data.room).emit('newMessage', res)
-    //     }
-    //     cb()
-    // })
 
     // Create an send a message
     socket.on('shareHistory', (data) => {

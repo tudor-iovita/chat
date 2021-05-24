@@ -50,7 +50,8 @@
             >
             <v-card class="call-area-in" align="center" justify="center">
                 <h3>Incoming call</h3> <br>
-                <p>{{ callUser.name }}</p>
+<!--                <p>{{ callUser }}</p>-->
+                <p v-if="callFrom">{{ callFrom.name }}</p>
                 <div>
                     <v-progress-linear
                     indeterminate
@@ -291,7 +292,7 @@ export default {
     @media (max-width: 991px) {
         .video-dialog-window {
             width: 100% !important;
-            height: calc(100vh - 52px);
+            height: calc(100vh - 120px);
             right: 0;
             bottom: 0;
             top: auto;

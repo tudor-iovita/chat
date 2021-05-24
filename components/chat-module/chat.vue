@@ -144,8 +144,11 @@
         >
             <v-card v-if="interlocutor">
                 <v-toolbar dark color="primary">
+<!--                    <v-btn icon dark @click="closeDialogList">-->
+<!--                        <v-icon>mdi-chevron-left</v-icon>-->
+<!--                    </v-btn>-->
                     <v-btn icon dark @click="closeDialogList">
-                        <v-icon>mdi-chevron-left</v-icon>
+                        <v-icon>mdi-close</v-icon>
                     </v-btn>
                     <v-avatar size="32" v-if="interlocutor.avatar" light color="info">
                         <v-img
@@ -288,8 +291,6 @@ export default {
 
         // get Unreaded messages
         await this.getUnreadedMessages(this.user._id)
-
-
     },
     methods: {
         ...mapActions({
@@ -353,7 +354,7 @@ export default {
         },
         closeDialogList() {
             this.previewMessage = false
-            this.dialogList = true
+            // this.dialogList = true
             this.dialogItem = false
             this.setInterlocutor(null)
         },
@@ -495,7 +496,7 @@ export default {
 @media (max-width: 991px) {
     .chat-dialog-window {
         width: 100% !important;
-        height: calc(100vh - 52px);
+        height: calc(100vh - 120px);
         right: 0;
         bottom: 0;
         top: auto;
