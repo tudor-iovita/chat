@@ -106,7 +106,7 @@ export default {
 <style lang="scss" scoped>
     .video-mobile {
         width: 100%;
-        height: calc(100vh - 128px) !important;
+        height: calc(100vh - 65px) !important;
         background: rgb(34, 34, 34);
         position: relative;
         z-index: 1;

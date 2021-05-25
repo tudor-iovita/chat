@@ -124,8 +124,18 @@ export default {
 .video-wrapp-inside{
     position: relative;
 }
+.remote-video{
+    text-align: center;
+}
 .remote-video video{
-    max-width: 100%;
+    /*max-width: 100%;*/
+    max-height: calc(100vh - 160px);
+}
+@media (max-width: 400px) {
+    /*.remote-video video{*/
+    /*    !*max-width: 100%;*!*/
+    /*    max-height: calc(100vh - 188px);*/
+    /*}*/
 }
 .local-video {
     position: absolute;

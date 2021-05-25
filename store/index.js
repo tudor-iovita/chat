@@ -28,13 +28,10 @@ export const state = () => ({
 export const mutations = {
     SOCKET_pingUsers(state) {
         state.ping = !state.ping
-        console.log('ping')
     },
     SOCKET_refreshUserList(state, data) {
-        console.log(data)
         this.commit('admin/SET_CLIENTS_ACTIONS', data.actions)
         this.commit('SET_EXPERTS', data.users)
-        console.log('refresh')
     },
     setTest(state, param) {
         state.test = param

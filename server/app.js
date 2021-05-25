@@ -72,8 +72,6 @@ io.on('connection', socket => {
     })
 
     socket.on('remoteLogin', (data, cb) => {
-        console.log('remoteLogin socket');
-        console.log(data.to._id);
         socket.broadcast.to(data.to._id).emit('remoteLogin', data)
         cb()
     })
@@ -136,7 +134,6 @@ io.on('connection', socket => {
             socket.join(data.userId)
             action = await actions.addUser(data)
         }
-        console.log('sockets share user actions')
         const actionsAll = await actions.getAllActions()
 
         io.emit('refreshActions', {action, actionsAll})

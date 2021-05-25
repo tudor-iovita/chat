@@ -281,6 +281,7 @@ export default {
         bottom: 0;
         top: auto;
         left: auto;
+        overflow: hidden;
     }
     .call-area-out{
         height: calc(100vh - 128px - 70px) !important;
@@ -292,7 +293,7 @@ export default {
     @media (max-width: 991px) {
         .video-dialog-window {
             width: 100% !important;
-            height: calc(100vh - 120px);
+            height: calc(100vh - 10px);
             right: 0;
             bottom: 0;
             top: auto;
