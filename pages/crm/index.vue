@@ -71,11 +71,11 @@ export default {
     data: () => ({
         message: '',
         valid: true,
-        login: 'manager10',
+        login: '',
         loginRules: [
             v => !!v || 'Login is required',
         ],
-        password: 'pass',
+        password: '',
         passwordRules: [
             v => !!v || 'Password is required',
         ]
