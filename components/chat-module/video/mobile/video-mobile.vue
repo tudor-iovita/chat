@@ -1,7 +1,9 @@
 <template>
     <div class="d-flex">
         <div class="video-mobile">
+            <small class="chatWarning">{{ trans.General.chatWarning }}</small>
             <div  class="video-mobile__top d-flex justify-space-between">
+
                 <v-btn
                     @click.stop="drawerInfo = !drawerInfo"
                     small
@@ -57,7 +59,7 @@ import drawerMenu from '@/components/chat-module/video/mobile/drawer-menu-mobile
 import callVideo from '@/components/chat-module/video/mobile/call-mobile'
 import bottomVideo from '@/components/chat-module/video/mobile/bottom-mobile'
 
-// import chat from '@/components/chat/video/chat'
+// import chat_old from '@/components/chat_old/video/chat_old'
 import chat from '@/components/chat-module/chat/chatBox'
 
 export default {
@@ -71,6 +73,7 @@ export default {
     },
     computed: mapGetters({
         videoInterlocuitor: 'dialog/getVideoInterlocuitor',
+        trans: 'getTranslations',
     }),
     data: () => ({
         chatDrawer: false,
@@ -113,7 +116,9 @@ export default {
         display: flex;
         flex-direction: column;
         &__menu-bottom {
-            position: static;
+            //position: static;
+            position: absolute !important;
+            bottom: 48px;
         }
         &__top {
             padding: 15px;
@@ -314,5 +319,13 @@ export default {
 
     .full-height {
         height: calc(100vh - 151px);
+    }
+    .chatWarning {
+        position: absolute;
+        text-align: center;
+        color: #FFF;
+        width: 70%;
+        margin-left: 15%;
+        font-size: 10px;
     }
 </style>

@@ -21,7 +21,7 @@ export const state = () => ({
     policy: true,
 
     // Feauters:
-    camera: true,
+    camera: false,
     microphone: true,
     endChat: false,
 

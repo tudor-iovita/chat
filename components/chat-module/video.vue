@@ -13,7 +13,9 @@
             <v-card v-if="videoInterlocuitor">
                 <v-toolbar dark color="primary">
                     <v-icon class="minify-window" @click="minifyWindow()">mdi-chevron-down</v-icon>
-                    <v-toolbar-title class="chat-user-name"><small>Video Chat with  - {{ videoInterlocuitor.name }}</small></v-toolbar-title>
+                    <v-toolbar-title class="chat-user-name">
+                        <small>Video Chat with  - {{ videoInterlocuitor.name }}</small>
+                    </v-toolbar-title>
                     <v-spacer></v-spacer>
                 </v-toolbar>
 
@@ -109,6 +111,7 @@ export default {
 
     }),
     computed: mapGetters({
+        trans: 'getTranslations',
         calling: 'dialog/getCalling',
 
         callUser: 'dialog/getCallUser',
@@ -293,7 +296,7 @@ export default {
     @media (max-width: 991px) {
         .video-dialog-window {
             width: 100% !important;
-            height: calc(100vh - 10px);
+            height: calc(100vh - 56px);
             right: 0;
             bottom: 0;
             top: auto;

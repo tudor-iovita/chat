@@ -132,7 +132,7 @@ class UserController {
             res.cookie('userId', cookie)
 
             user = await new User({
-                name: "unknown",
+                name: `unknown ${cookie}`,
                 type: 'client',
                 active: true,
                 cookies: [cookie],

@@ -66,27 +66,27 @@
                                                 <v-icon color="secondary" v-else>mdi-minus</v-icon>
                                             </td>
                                             <td class="text-center">
-                                            <span v-if="item.userId.policy.length">
-                                                <v-badge
-                                                    v-if="item.userId.policy[0].agreementContact"
-                                                    value="2"
-                                                    color="green"
-                                                >
-                                                </v-badge>
-                                                <v-badge
-                                                    v-else
-                                                    value="2"
-                                                    color="red"
-                                                >
-                                                </v-badge>
-                                            </span>
+                                                <span v-if="item.userId.policy.length">
+                                                    <v-badge
+                                                        v-if="item.userId.policy[0].agreementContact"
+                                                        value="2"
+                                                        color="green"
+                                                    >
+                                                    </v-badge>
+                                                    <v-badge
+                                                        v-else
+                                                        value="2"
+                                                        color="red"
+                                                    >
+                                                    </v-badge>
+                                                </span>
                                                 <span v-else>
-                                                <v-badge
-                                                    value="2"
-                                                    color="silver"
-                                                >
-                                                </v-badge>
-                                            </span>
+                                                    <v-badge
+                                                        value="2"
+                                                        color="silver"
+                                                    >
+                                                    </v-badge>
+                                                </span>
                                             </td>
                                             <td>
                                                 <span>{{ item.visitsQty }}</span>
@@ -107,12 +107,22 @@
                                                 </a>
                                             </td>
                                             <td class="actions-td">
-                                                <a href="#" @click="openDialog(item.userId)">
-                                                    <v-icon color="primary">mdi-chat</v-icon>
-                                                </a>
-                                                <a href="#" @click="openVideoCall(item.userId)">
-                                                    <v-icon color="primary">mdi-phone</v-icon>
-                                                </a>
+                                                <!--                                                <a href="#" @click="openDialog(item.userId)">-->
+                                                <!--                                                    <v-icon color="primary">mdi-chat_old</v-icon>-->
+                                                <!--                                                </a>-->
+                                                <!--                                                <a href="#" @click="openVideoCall(item.userId)">-->
+                                                <!--                                                    <v-icon color="primary">mdi-phone</v-icon>-->
+                                                <!--                                                </a>-->
+                                                <span v-if="item.userId.policy.length !== 0">
+                                                    <span v-if="item.userId.policy[0].agreementContact">
+                                                        <a href="#" @click="openDialog(item.userId)">
+                                                            <v-icon color="primary">mdi-chat</v-icon>
+                                                        </a>
+                                                        <a href="#" @click="openVideoCall(item.userId)">
+                                                            <v-icon color="primary">mdi-phone</v-icon>
+                                                        </a>
+                                                    </span>
+                                                </span>
                                             </td>
                                             <td>
                                                 <a href="#" @click="deleteItem(item.userId)">

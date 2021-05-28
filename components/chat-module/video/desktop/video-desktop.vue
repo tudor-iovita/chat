@@ -1,6 +1,8 @@
 <template>
     <div class="d-flex">
+
         <div class="video">
+            <small class="chatWarning">{{ trans.General.chatWarning }}</small>
             <div class="video__top d-flex justify-space-between">
                 <v-sheet dark>
                     <v-btn small dark>
@@ -26,9 +28,27 @@
 
 import callVideo from "@/components/chat-module/video/desktop/call-desktop"
 import bottomVideo from "@/components/chat-module/video/desktop/bottom-desktop"
+import {mapGetters} from "vuex";
 
 export default {
     props: ['user', 'interlocuitor', 'timer'],
-    components: {callVideo, bottomVideo}
+    components: {callVideo, bottomVideo},
+    computed: mapGetters({
+        trans: 'getTranslations',
+    }),
 }
 </script>
+
+<style>
+.chatWarning{
+    position: absolute;
+    text-align: center;
+    color: #FFF;
+}
+@media (max-width: 400px) {
+    .chatWarning{
+        width: 70%;
+        left: 15%;
+    }
+}
+</style>

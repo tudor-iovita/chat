@@ -134,55 +134,55 @@
 </template>
 
 <script>
-    import Slick from 'vue-slick'
-    import 'slick-carousel/slick/slick.css';
-    import {mapActions, mapGetters} from 'vuex'
-    import Testimonials from '@/components/front/sliders/testimonialsSlider'
-    import Banner from '@/components/front/sliders/homeSlider'
-    import Experts from '@/components/front/widgets/expertsWidget.vue'
-    import Services from '@/components/front/widgets/servicesWidget.vue'
-    import MapContact from "@/components/front/widgets/mapWidget.vue"
+import Slick from 'vue-slick'
+import 'slick-carousel/slick/slick.css';
+import {mapActions, mapGetters} from 'vuex'
+import Testimonials from '@/components/front/sliders/testimonialsSlider'
+import Banner from '@/components/front/sliders/homeSlider'
+import Experts from '@/components/front/widgets/expertsWidget.vue'
+import Services from '@/components/front/widgets/servicesWidget.vue'
+import MapContact from "@/components/front/widgets/mapWidget.vue"
 
-    export default {
-        layout: "default",
-        head() {
-            return {
-                title: this.title,
-                meta: [
-                    {
-                        hid: 'description',
-                        name: 'description',
-                        content: this.description
-                    }
-                ]
-            }
-        },
-        data: () => ({
-            title: '',
-            description: '',
-        }),
-        computed: mapGetters({
-            language: 'getLanguage',
-            trans: 'getTranslations',
-            banners: 'getBanners',
-        }),
-        mounted() {
-            this.title = this.trans.PageNames.homeSeoTitle
-            this.description = this.trans.PageNames.homeSeoDesc
-        },
-        methods: {
-            ...mapActions({
-                banner: 'banner'
-            })
-        },
-        components: {
-            Testimonials,
-            MapContact,
-            Experts,
-            Services,
-            Banner
-        },
-    }
+export default {
+    layout: "default",
+    head() {
+        return {
+            title: this.title,
+            meta: [
+                {
+                    hid: 'description',
+                    name: 'description',
+                    content: this.description
+                }
+            ]
+        }
+    },
+    data: () => ({
+        title: '',
+        description: '',
+    }),
+    computed: mapGetters({
+        language: 'getLanguage',
+        trans: 'getTranslations',
+        banners: 'getBanners',
+    }),
+    mounted() {
+        this.title = this.trans.PageNames.homeSeoTitle
+        this.description = this.trans.PageNames.homeSeoDesc
+    },
+    methods: {
+        ...mapActions({
+            banner: 'banner'
+        })
+    },
+    components: {
+        Testimonials,
+        MapContact,
+        Experts,
+        Services,
+        Banner
+    },
+}
 </script>
 
 <style lang="scss" scoped>

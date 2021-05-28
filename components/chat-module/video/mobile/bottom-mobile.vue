@@ -47,7 +47,7 @@
         <!--        </v-btn>-->
         <!--        <v-btn small @click="toggleChat()">-->
         <!--            <span>Chat</span>-->
-        <!--            <v-icon>mdi-chat</v-icon>-->
+        <!--            <v-icon>mdi-chat_old</v-icon>-->
         <!--        </v-btn>-->
         <!--        <v-btn small>-->
         <!--            <span>Participants</span>-->

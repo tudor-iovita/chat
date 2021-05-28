@@ -109,12 +109,16 @@
                                                 </a>
                                             </td>
                                             <td class="actions-td">
-                                                <a href="#" @click="openDialog(item.userId)">
-                                                    <v-icon color="primary">mdi-chat</v-icon>
-                                                </a>
-                                                <a href="#" @click="openVideoCall(item.userId)">
-                                                    <v-icon color="primary">mdi-phone</v-icon>
-                                                </a>
+                                                <span v-if="item.userId.policy.length !== 0">
+                                                    <span v-if="item.userId.policy[0].agreementContact">
+                                                        <a href="#" @click="openDialog(item.userId)">
+                                                            <v-icon color="primary">mdi-chat</v-icon>
+                                                        </a>
+                                                        <a href="#" @click="openVideoCall(item.userId)">
+                                                            <v-icon color="primary">mdi-phone</v-icon>
+                                                        </a>
+                                                    </span>
+                                                </span>
                                             </td>
                                             <td>
                                                 <a href="#" @click="deleteItem(item.userId)">
