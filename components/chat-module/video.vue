@@ -52,7 +52,6 @@
             >
             <v-card class="call-area-in" align="center" justify="center">
                 <h3>Incoming call</h3> <br>
-<!--                <p>{{ callUser }}</p>-->
                 <p v-if="callFrom">{{ callFrom.name }}</p>
                 <div>
                     <v-progress-linear

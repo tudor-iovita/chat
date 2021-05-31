@@ -10,19 +10,14 @@
                 ></v-img>
 
                 <img width="100%" v-else :src="`${envAPI}/images/promotions/${promotion.img_mobile}`">
-                <h1 class="display-1 mb-4 text-center">
-                    {{ promotion.translation.name }}
-                </h1>
+                <div class="headings">
+                    <h1 class="mb-4 text-center heading-title">{{ promotion.translation.name }}</h1>
+                    <h2 class="mb-4 text-center heading-subtitle">{{ promotion.translation.description }}</h2>
+                </div>
             </div>
 
-            <!-- <section> -->
                 <v-container>
                     <v-row align="center" justify="center">
-
-                        <!-- <v-col>
-
-                        </v-col> -->
-
                         <v-expansion-panels v-if="promotion.translation.body">
                             <v-expansion-panel>
 
@@ -47,9 +42,7 @@
 
 
                 </v-container>
-            <!-- </section> -->
             <div class="text-center contact-btns"><br>
-                <!-- <p>{{ trans.ContactsAndForms.promosFormSectionTitle }} </p> -->
                 <v-btn class="-full-width" color="secondary" href="#experts-area">{{ trans.HP.hpDiscussLive }}</v-btn>
                 <v-btn class="-full-width" color="info" @click="$nuxt.$emit('open-appointment-form')">{{ trans.ContactsAndForms.promosFormSectionBtnText }}</v-btn>
             </div>
@@ -131,12 +124,30 @@ export default {
     align-items: center;
     justify-content: center;
 }
-.banner-wrapper h1{
+.banner-wrapper .headings{
     position: absolute;
     left: 0px;
-    top: 45%;
-    width: 100%;
+    top: 40%;
+    width: 50%;
     height: auto;
+}
+.heading-title{
+    margin: 0 30px;
+    margin-bottom: 20px;
+    margin-top: 30px;
+    color: #FFF !important;
+    font-size: 2rem !important;
+    font-weight: 400;
+    line-height: 2rem;
+}
+.heading-subtitle{
+    margin: 0 30px;
+    margin-bottom: 20px;
+    margin-top: 30px;
+    color: #FFF !important;
+    font-size: 1.2rem !important;
+    font-weight: 400;
+    line-height: 1.5rem;
 }
 @media (max-width: 991px) {
     .-full-width{
@@ -146,6 +157,29 @@ export default {
     .banner-wrapper h1{
         top: 40%;
         font-size: 1.2rem !important
+    }
+    .banner-wrapper .headings{
+        position: absolute;
+        left: 0px;
+        top: 15%;
+        width: 100%;
+        height: auto;
+    }
+    .heading-title{
+        margin-bottom: 20px;
+        margin-top: 30px;
+        color: #FFF !important;
+        font-size: 1.2rem !important;
+        font-weight: 400;
+        line-height: 1.5rem;
+    }
+    .heading-subtitle{
+        margin-bottom: 20px;
+        margin-top: 30px;
+        color: #FFF !important;
+        font-size: 1rem !important;
+        font-weight: 400;
+        line-height: 1.5rem;
     }
 }
 </style>

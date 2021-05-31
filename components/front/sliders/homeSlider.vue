@@ -10,11 +10,13 @@
                       <v-row
                           class="fill-height-home-slider"
                           align="center"
-                          justify="center"
                           >
-                          <v-col md12 class="text-center">
-                              <div class="display-1 text-center c-title">
+                          <v-col class="text-center col-md-6">
+                              <div class="text-center c-title">
                                   {{ promotion.translation.name }}
+                              </div>
+                              <div class="text-center subtitle">
+                                  {{ promotion.translation.description }}
                               </div>
                               <v-btn
                                   color="secondary"
@@ -36,13 +38,13 @@
               <a href="#"  class="slick--wrapp" v-for="(promotion, i) in promotions">
                   <div class="fill-height-home-slider">
                       <v-row
-                          class="fill-height-home-slider"
-                          align="center"
-                          justify="center"
-                          >
-                          <v-col md12 class="text-center">
-                              <div class="display-1 text-center c-title">
+                          class="fill-height-home-slider">
+                          <v-col md12 class="text-center mobile-headding-area">
+                              <div class="text-center c-title">
                                   {{ promotion.translation.name }}
+                              </div>
+                              <div class="text-center subtitle">
+                                  {{ promotion.translation.description }}
                               </div>
                               <v-btn
                                   color="secondary"
@@ -126,6 +128,41 @@ export default {
     background-color: #FFF !important;
 }
 .c-title{
+    margin-bottom: 20px;
+    color: #FFF !important;
+    font-size: 2.125rem !important;
+    font-weight: 400;
+    line-height: 2.5rem;
+    letter-spacing: 0.0073529412em !important;
+    font-family: "Roboto", sans-serif !important;
+}
+.subtitle{
     margin-bottom: 50px;
+    color: #FFF !important;
+    font-size: 1.125rem !important;
+    padding: 0 20px;
+    line-height: 1;
+}
+@media (max-width: 767px) {
+    .mobile-headding-area{
+        margin-left: 25px;
+    }
+    .c-title{
+        margin-bottom: 20px;
+        margin-top: 30px;
+        color: #FFF !important;
+        font-size: 1.2rem !important;
+        font-weight: 400;
+        line-height: 1.5rem;
+        letter-spacing: 0.0073529412em !important;
+        font-family: "Roboto", sans-serif !important;
+    }
+    .subtitle{
+        margin-bottom: 50px;
+        color: #FFF !important;
+        font-size: 0.9rem !important;
+        padding: 0 20px;
+        line-height: 1;
+    }
 }
 </style>

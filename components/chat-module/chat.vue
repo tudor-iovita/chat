@@ -111,23 +111,9 @@
                             <small class="user-position" v-if="user.position">{{ trans.Team[user.position] }}</small>
                         </v-list-item-content>
                         <v-list-item-icon>
-<!--                            <v-badge color="red" overlap v-if="showMissedCallsByUser(user)">-->
-<!--                                <span slot="badge">-->
-<!--                                    {{ showMissedCallsByUser(user) }}-->
-<!--                                </span>-->
-<!--                                <v-icon :color="user.online ? 'deep-purple accent-4' : 'grey'">-->
-<!--                                    mdi-phone-->
-<!--                                </v-icon>-->
-<!--                            </v-badge>-->
-
-<!--                            <v-badge color="red" overlap v-if="showUnreadByUser(user)">-->
-<!--                            <span slot="badge">-->
-<!--                                {{ showUnreadByUser(user) }}-->
-<!--                            </span>-->
-                                <v-icon :color="user.online ? 'deep-purple accent-4' : 'grey'">
-                                    mdi-message-outline
-                                </v-icon>
-<!--                            </v-badge>-->
+                            <v-icon :color="user.online ? 'deep-purple accent-4' : 'grey'">
+                                mdi-message-outline
+                            </v-icon>
                         </v-list-item-icon>
                     </v-list-item>
                 </v-list>
@@ -144,9 +130,6 @@
         >
             <v-card v-if="interlocutor">
                 <v-toolbar dark color="primary">
-<!--                    <v-btn icon dark @click="closeDialogList">-->
-<!--                        <v-icon>mdi-chevron-left</v-icon>-->
-<!--                    </v-btn>-->
                     <v-btn icon dark @click="closeDialogList">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
@@ -175,6 +158,9 @@
                 </v-toolbar>
                 <chatBox :user="user" :interlocutor="interlocutor" :mode="mode"/>
             </v-card>
+        <v-card v-else>
+            {{ interlocutor }}
+        </v-card>
         </v-dialog>
         <v-snackbar
             v-if="snackbar"
@@ -259,9 +245,16 @@ export default {
             this.setNullCall()
         },
         interlocutor() {
-            if (this.interlocutor) {
-                this.dialogItem = true
+            console.log(this.interlocutor);
+
+            if (this.dialogItem === false) {
+                if (this.interlocutor !== undefined) {
+                    this.dialogItem = true
+                }else{
+                    this.dialogItem = false
+                }
             }
+
         }
     },
     computed: mapGetters({
@@ -301,7 +294,6 @@ export default {
             setInterlocutor: 'dialog/setInterlocutor',
             setInterlocutorMessageUser: 'dialog/setInterlocutorMessageUser',
             setMessagesAsReaded: 'dialog/setMessagesAsReaded',
-
             initCall: 'dialog/initCall',
         }),
         getInitials(user) {

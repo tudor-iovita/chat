@@ -41,6 +41,7 @@ module.exports = {
     */
     buildModules: [
         '@nuxtjs/vuetify',
+        '@nuxtjs/google-analytics'
     ],
     /*
     ** Nuxt.js modules
@@ -52,7 +53,11 @@ module.exports = {
         '@nuxtjs/dotenv',
         'nuxt-mobile',
         'cookie-universal-nuxt',
+        '@nuxtjs/gtm',
     ],
+    gtm: {
+        id: 'GTM-TQTHTKK'
+    },
     /*
     ** Axios module configuration
     ** See https://axios.nuxtjs.org/options
