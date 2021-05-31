@@ -130,7 +130,7 @@
         >
             <v-card v-if="interlocutor">
                 <v-toolbar dark color="primary">
-                    <v-btn icon dark @click="closeDialogList">
+                    <v-btn icon dark @click="closeDialogList()">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
                     <v-avatar size="32" v-if="interlocutor.avatar" light color="info">
@@ -158,9 +158,13 @@
                 </v-toolbar>
                 <chatBox :user="user" :interlocutor="interlocutor" :mode="mode"/>
             </v-card>
-        <v-card v-else>
-            {{ interlocutor }}
-        </v-card>
+            <v-card v-else>
+                <v-toolbar dark color="primary">
+                    <v-btn icon dark @click="closeDialogList()">
+                        <v-icon>mdi-close</v-icon>
+                    </v-btn>
+                </v-toolbar>
+            </v-card>
         </v-dialog>
         <v-snackbar
             v-if="snackbar"
@@ -206,11 +210,10 @@ export default {
         },
         async refreshUserData() { // To test this method...
             if (this.dialogList || this.dialogItem) {
-                // await crmApi.getUsers(this.mode, response => this.users = response.users)
                 this.getHistories()
-                if (this.interlocutor) {
+                if (this.interlocutor && (typeof this.interlocutor !== "undefined")) {
                     const interlocutor = this.users.find(user => user._id === this.interlocutor._id)
-                    this.setInterlocutor(interlocutor)
+                    // this.setInterlocutor(interlocutor)
                     this.checkUnreadMessages(interlocutor)
                 }
             }
@@ -218,7 +221,6 @@ export default {
         async dialogList() {
             if (this.dialogItem === false) {
                 this.getHistories()
-                // await crmApi.getUsers(this.mode, response => this.users = response.users)
             }
         },
         dialogItem() {
@@ -245,10 +247,8 @@ export default {
             this.setNullCall()
         },
         interlocutor() {
-            console.log(this.interlocutor);
-
             if (this.dialogItem === false) {
-                if (this.interlocutor !== undefined) {
+                if (this.interlocutor) {
                     this.dialogItem = true
                 }else{
                     this.dialogItem = false
@@ -281,7 +281,6 @@ export default {
                 }
             })
         }
-
         // get Unreaded messages
         await this.getUnreadedMessages(this.user._id)
     },
@@ -345,10 +344,12 @@ export default {
             this.previewMessage = false
         },
         closeDialogList() {
-            this.previewMessage = false
-            // this.dialogList = true
-            this.dialogItem = false
-            this.setInterlocutor(null)
+             this.dialogItem = false
+             this.previewMessage = false
+             this.dialogList = false
+             setTimeout(() => {
+                 this.setInterlocutor(null)
+             }, 0)
         },
         openDialogItem(user) {
             this.previewMessage = false

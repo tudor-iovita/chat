@@ -11,8 +11,14 @@
 
                 <img width="100%" v-else :src="`${envAPI}/images/promotions/${promotion.img_mobile}`">
                 <div class="headings">
-                    <h1 class="mb-4 text-center heading-title">{{ promotion.translation.name }}</h1>
-                    <h2 class="mb-4 text-center heading-subtitle">{{ promotion.translation.description }}</h2>
+                    <v-container>
+                        <v-row>
+                            <v-col class="col-md-6">
+                                <h2 class="mb-4 heading-title">{{ promotion.translation.name }}</h2>
+                                <h2 class="mb-4 heading-subtitle">{{ promotion.translation.description }}</h2>
+                            </v-col>
+                        </v-row>
+                    </v-container>
                 </div>
             </div>
 
@@ -127,27 +133,24 @@ export default {
 .banner-wrapper .headings{
     position: absolute;
     left: 0px;
-    top: 40%;
-    width: 50%;
+    top: 30%;
+    width: 100%;
     height: auto;
 }
 .heading-title{
-    margin: 0 30px;
     margin-bottom: 20px;
-    margin-top: 30px;
     color: #FFF !important;
-    font-size: 2rem !important;
-    font-weight: 400;
-    line-height: 2rem;
+    font-size: 45px !important;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.0073529412em !important;
+    font-family: "Roboto", sans-serif !important;
 }
 .heading-subtitle{
-    margin: 0 30px;
-    margin-bottom: 20px;
-    margin-top: 30px;
+    margin-bottom: 50px;
     color: #FFF !important;
-    font-size: 1.2rem !important;
-    font-weight: 400;
-    line-height: 1.5rem;
+    font-size: 22px !important;
+    line-height: 1.3;
 }
 @media (max-width: 991px) {
     .-full-width{
@@ -166,20 +169,25 @@ export default {
         height: auto;
     }
     .heading-title{
+        text-align: center;
+        padding: 0;
         margin-bottom: 20px;
         margin-top: 30px;
         color: #FFF !important;
-        font-size: 1.2rem !important;
+        font-size: 32px !important;
         font-weight: 400;
-        line-height: 1.5rem;
+        line-height: 1.2;
+        letter-spacing: 0.0073529412em !important;
+        font-family: "Roboto", sans-serif !important;
     }
     .heading-subtitle{
-        margin-bottom: 20px;
-        margin-top: 30px;
+        text-align: center;
+        padding: 0 !important;
+        margin-bottom: 50px;
         color: #FFF !important;
-        font-size: 1rem !important;
-        font-weight: 400;
-        line-height: 1.5rem;
+        font-size: 19px !important;
+        padding: 0 20px;
+        line-height: 1.2;
     }
 }
 </style>
