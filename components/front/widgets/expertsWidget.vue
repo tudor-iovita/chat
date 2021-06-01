@@ -42,7 +42,7 @@
                             class="pb-5 justify-center"
                             >
                             <v-btn
-                                v-if="item.status"
+                                v-if="item.online"
                                 color="secondary"
                                 @click="openVideoCall(item)"
                                 >

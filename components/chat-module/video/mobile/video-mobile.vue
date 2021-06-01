@@ -335,6 +335,7 @@ export default {
         font-size: 10px;
         margin-top: -10px;
         z-index: 9;
+        left: 0 !important
     }
     .end-btn{
         margin-top: 5px;

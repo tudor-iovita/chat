@@ -92,7 +92,7 @@
                             </v-card-subtitle>
                             <v-card-actions class="pb-5 justify-center operator-btns">
                                 <v-btn
-                                    v-if="item.employee.status"
+                                    v-if="item.employee.online"
                                     color="secondary"
                                     @click="openVideoCall(item.employee)"
                                 >

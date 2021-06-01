@@ -7,7 +7,7 @@ const actions = require('./services/ActionService')()
 const cron = require('node-cron')
 let loading = false
 
-cron.schedule('*/45 * * * * *', async () => {
+cron.schedule('*/25 * * * * *', async () => {
     if (!loading) {
         loading = true
         await actions.setOfflineUsers()

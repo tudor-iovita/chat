@@ -141,7 +141,7 @@ export default {
     margin-top: -100px;
 }
 .remote-video video{
-    /*max-width: 100%;*/
+    width: 100%;
     max-height: calc(100vh - 173px);
 }
 @media (max-width: 400px) {
