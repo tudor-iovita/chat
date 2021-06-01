@@ -23,22 +23,22 @@ export default {
         activeRoom() {
             this.activeRoom.localParticipant.videoTracks.forEach(publication => {
                 if (!this.camera) {
-                    document.getElementById('my-video-chat_old-window').style.display = "none";
                     publication.track.disable()
+                    document.getElementById('my-video-chat-window').style.display = "none";
                 } else {
                     publication.track.enable()
-                    document.getElementById('my-video-chat_old-window').style.display = "block";
+                    document.getElementById('my-video-chat-window').style.display = "block";
                 }
             })
         },
         camera() {
             this.activeRoom.localParticipant.videoTracks.forEach(publication => {
                 if(!this.camera){
-                    document.getElementById('my-video-chat_old-window').style.display = "none";
+                    document.getElementById('my-video-chat-window').style.display = "none";
                     publication.track.disable()
                 }else{
                     publication.track.enable()
-                    document.getElementById('my-video-chat_old-window').style.display = "block";
+                    document.getElementById('my-video-chat-window').style.display = "block";
                 }
             })
         },
@@ -66,7 +66,7 @@ export default {
             this.activeRoom.disconnect()
         })
         this.startVideConference()
-        document.getElementById('my-video-chat_old-window').style.display = "none";
+        document.getElementById('my-video-chat-window').style.display = "none";
     },
     methods: {
         cancelVideConference() {

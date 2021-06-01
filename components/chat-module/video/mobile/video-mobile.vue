@@ -1,22 +1,28 @@
 <template>
     <div class="d-flex">
         <div class="video-mobile">
-            <small class="chatWarning">{{ trans.General.chatWarning }}</small>
+            <small class="chatWarning">
+                {{ trans.General.chatWarning }}
+                <v-sheet dark class="but-end">
+                    <v-btn small dark fab color="secondary" @click="end" class="end-btn">
+                        <v-icon dark>
+                            mdi-phone-hangup
+                        </v-icon>
+                    </v-btn>
+                </v-sheet>
+            </small>
             <div  class="video-mobile__top d-flex justify-space-between">
 
-                <v-btn
+                <!-- <v-btn
                     @click.stop="drawerInfo = !drawerInfo"
                     small
                     dark
                     >
                     <v-icon>mdi-cog</v-icon>
-                </v-btn>
-                <v-sheet dark class="but-end">
-                    <v-btn height="30" width="40" small dark  color="secondary" @click="end">
-                        End
-                    </v-btn>
-                </v-sheet>
+                </v-btn> -->
+
             </div>
+
             <div class="video-mobile-container">
                 <callVideo :user='user'/>
             </div>
@@ -139,6 +145,7 @@ export default {
         }
         .but-end {
             padding-left: 15px;
+            background-color: transparent;
             .v-btn span {
                 color: #ffff
             }
@@ -324,8 +331,12 @@ export default {
         position: absolute;
         text-align: center;
         color: #FFF;
-        width: 70%;
-        margin-left: 15%;
+        width: 100%;
         font-size: 10px;
+        margin-top: -10px;
+        z-index: 9;
+    }
+    .end-btn{
+        margin-top: 5px;
     }
 </style>

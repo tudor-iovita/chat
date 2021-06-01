@@ -13,7 +13,7 @@
                 <v-col
                     v-for="(item, i) in experts"
                     :key="i"
-                    class="col-lg-4 col-md-6 col-12 d-flex child-flex"
+                    class="col-lg-3 col-md-6 col-12 d-flex child-flex"
                     >
                     <v-card>
                         <v-badge
