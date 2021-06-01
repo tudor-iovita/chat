@@ -11,7 +11,8 @@ module.exports = {
         meta: [
             {charset: 'utf-8'},
             {name: 'viewport', content: 'width=device-width, initial-scale=1'},
-            {hid: 'description', name: 'description', content: 'docrom.info'}
+            {hid: 'description', name: 'description', content: 'docrom.info'},
+            {name: 'facebook-domain-verification', content: 'eawq21mhee6m5lc5cn4tfnu6325jpb'}
         ],
         link: [
             {rel: 'icon', type: 'image/x-icon', href: '/fav.png'}
