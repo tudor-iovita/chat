@@ -42,7 +42,7 @@ export default {
                 }
             })
         },
-        microphone(){
+        microphone() {
             this.activeRoom.localParticipant.audioTracks.forEach(publication => {
                 if(!this.microphone){
                     publication.track.disable()
@@ -51,7 +51,7 @@ export default {
                 }
             })
         },
-        endChat(){
+        endChat() {
             this.activeRoom.disconnect()
         }
     },

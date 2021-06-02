@@ -187,10 +187,10 @@ class UserController {
 
     async bookUser(req, res) {
         try {
-            const {comment, comunitatePreference, email, guestId, name, phone} = req.body
+            const {comment, comunitatePreference, email, guestId, name, phone, trigger} = req.body
             const user = await User.findOneAndUpdate(
                 {_id: guestId, logged: false, type: 'client'},
-                {$set: {name, email, phone, comment, comunitatePreference, lead: true}}, {new: true}
+                {$set: {name, email, phone, comment, comunitatePreference, trigger, lead: true}}, {new: true}
             )
             return res.status(200).json('ok')
         } catch (e) {

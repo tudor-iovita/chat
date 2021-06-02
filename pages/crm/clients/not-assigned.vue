@@ -94,8 +94,13 @@
                                                 <span>{{ item.visitsQty }}</span>
                                             </td>
                                             <td>
-                                                <small v-if="item.visitsMin == 0">1 min</small>
-                                                <small v-else>{{ item.visitsMin }} min</small>
+                                                <small v-if="item.userId.sessionDate">
+                                                    {{ getMinutesBetweenDates(item.userId.sessionDate) }}
+                                                    mins
+                                                </small>
+                                                <small v-else>
+                                                    ---
+                                                </small>
                                             </td>
                                             <td>
                                                 <small>{{ getTimeAgo(item.lastVisit) }}</small>
@@ -211,6 +216,14 @@ export default {
             setInterlocutor: 'dialog/setInterlocutor',
             initCall: 'dialog/initCall',
         }),
+        getMinutesBetweenDates(endDate) {
+            let dateOne = new Date(endDate);
+            let dateTwo = Date.now();
+
+            let msDifference =  dateTwo - dateOne;
+            let minutes = Math.floor(msDifference/1000/60);
+            return minutes
+        },
         refreshUsersActions() {
             this.loading = true
             this.$socket.emit('pingUsers')

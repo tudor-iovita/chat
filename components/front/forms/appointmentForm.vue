@@ -102,6 +102,7 @@ export default {
         submit () {
             if (this.$refs.form.validate()) {
                 this.form.guestId = this.user._id
+                this.form.triger = 'Appointment form'
                 userApi.bookUser(this.form, async response => {
                     this.success = true
                 })

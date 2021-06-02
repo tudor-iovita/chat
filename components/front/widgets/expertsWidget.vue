@@ -1,7 +1,7 @@
 <template>
     <section class="experts">
         <v-container color="primary">
-            <v-row>
+            <v-row align="center" justify="center">
                 <v-col cols="12 experts-heading">
                     <div class="display-1 text-center c-title">
                         {{ trans.HP.hpDiscussLive }}

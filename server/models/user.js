@@ -88,10 +88,18 @@ const schema = new Schema({
         type: String,
         default: ''
     },
+    trigger: {
+        type: String,
+        default: ''
+    },
     date: {
         type: Date,
         default: Date.now
-    }
+    },
+    sessionDate: {
+        type: Date,
+        default: null
+    },
 })
 
 module.exports = model('users', schema)

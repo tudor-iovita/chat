@@ -77,6 +77,9 @@
                                         required
                                     ></v-text-field>
                                 </div>
+                                <div class="col-md-12 col-12" v-if="editedUser.trigger">
+                                    <b>Lead - <i>"{{ editedUser.trigger }}</i>"</b>
+                                </div>
                                 <v-divider class="my-4"></v-divider>
                                 <div class="col-md-12 col-12">
                                     <v-alert

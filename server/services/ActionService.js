@@ -54,13 +54,23 @@ class ActionService {
 
     async addUser(payload) {
         const findAction = await userAction.findOne({userId: payload.userId})
+        const findUser = await userAction.findOne({userId: payload.userId})
+        let sessionDate = findUser.sessionDate
         let action = null
+
+        if (!findUser.sessionDate) {
+            sessionDate =  Date.now()
+        }
+
+        await User.findOneAndUpdate(
+            {_id:  payload.userId}, { $set: { sessionDate: sessionDate } }
+        )
 
         if (findAction) {
             const visitsQty = findAction.visitsQty + parseInt(payload.visits)
             const visitsMin = parseInt(findAction.visitsMin) + parseInt(payload.visitsMin)
 
-            action = await userAction.findOneAndUpdate(
+            action = await userAction.findOneAndUpdate (
                 {_id: findAction._id}, {
                     $set: {
                         online: payload.online,
@@ -69,7 +79,8 @@ class ActionService {
                         currentPage: payload.currentPage,
                         visitsQty: visitsQty,
                         visitsMin: visitsMin,
-                        status: payload.status
+                        status: payload.status,
+                        sessionDate: payload.sessionDate
                     }
                 }, {new: true}
             )
