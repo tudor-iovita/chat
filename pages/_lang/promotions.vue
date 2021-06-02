@@ -33,10 +33,10 @@
                         <v-col cols="12" md="4" sm="12" xs="12">
                             <img class="promo-section-image" :src="`${envAPI}/images/promotions/${section.image}`" alt="">
                         </v-col>
-                        <v-col cols="12" md="8" sm="12" xs="12" v-html="section.translation.body"></v-col>
+                        <v-col cols="12" md="8" sm="12" xs="12" class="container-section" v-html="section.translation.body"></v-col>
                     </v-row>
                     <v-row v-else align="center" justify="center">
-                        <v-col cols="12" md="8" sm="12" xs="12" v-html="section.translation.body"></v-col>
+                        <v-col cols="12" md="8" sm="12" xs="12" class="container-section" v-html="section.translation.body"></v-col>
                         <v-col cols="12" md="4" sm="12" xs="12">
                             <img class="promo-section-image" :src="`${envAPI}/images/promotions/${section.image}`" alt="">
                         </v-col>
@@ -314,6 +314,16 @@ export default {
         font-size: 19px !important;
         padding: 0 20px;
         line-height: 1.2;
+    }
+}
+.container-section{
+    text-align: left;
+    padding-left: 24px;
+    ul{
+        margin-left: 30px;
+    }
+    p strong{
+        font-size: 18px;
     }
 }
 </style>

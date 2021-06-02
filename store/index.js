@@ -47,6 +47,7 @@ export const mutations = {
         state.drawer = val
     },
     SET_SERVICES(state, data) {
+        console.log(data.banners);
         state.services = data.services
         state.allServices = data.servicesAll
         state.promotions = data.promotions
