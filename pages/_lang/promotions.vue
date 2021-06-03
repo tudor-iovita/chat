@@ -325,7 +325,7 @@ export default {
         color: $custom_blue;
     }
 }
-@media (max-width: 991px) {
+@media (max-width: 1281px) {
     .minifed-title{
         text-align: center;
     }

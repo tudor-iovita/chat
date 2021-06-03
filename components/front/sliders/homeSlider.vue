@@ -143,7 +143,7 @@ export default {
     font-size: 22px !important;
     line-height: 1.3;
 }
-@media (max-width: 767px) {
+@media (max-width: 1281px) {
     .fill-height-home-slider{
         top: 20px;
     }
