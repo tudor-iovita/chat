@@ -54,7 +54,7 @@ class ActionService {
 
     async addUser(payload) {
         const findAction = await userAction.findOne({userId: payload.userId})
-        const findUser = await userAction.findOne({userId: payload.userId})
+        const findUser = await User.findOne({_id: payload.userId})
         let sessionDate = findUser.sessionDate
         let action = null
 

@@ -131,19 +131,22 @@ export default {
 .c-title{
     margin-bottom: 20px;
     color: #FFF !important;
-    font-size: 45px !important;
+    font-size: 40px !important;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.0073529412em !important;
     font-family: "Roboto", sans-serif !important;
 }
 .subtitle{
-    margin-bottom: 50px;
+    margin-bottom: 20px;
     color: #FFF !important;
     font-size: 22px !important;
     line-height: 1.3;
 }
 @media (max-width: 767px) {
+    .fill-height-home-slider{
+        top: 20px;
+    }
     .mobile-headding-area{
         margin-left: 25px;
     }
@@ -152,7 +155,7 @@ export default {
         margin-bottom: 20px;
         margin-top: 30px;
         color: #FFF !important;
-        font-size: 32px !important;
+        font-size: 27px !important;
         font-weight: 400;
         line-height: 1.2;
         letter-spacing: 0.0073529412em !important;
@@ -160,11 +163,14 @@ export default {
     }
     .subtitle{
         padding: 0 !important;
-        margin-bottom: 50px;
+        margin-bottom: 20px;
         color: #FFF !important;
         font-size: 19px !important;
         padding: 0 20px;
         line-height: 1.2;
+    }
+    .slick-slide img{
+        max-height: 65vh;
     }
 }
 </style>

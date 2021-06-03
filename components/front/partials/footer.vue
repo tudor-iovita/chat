@@ -196,7 +196,7 @@ export default {
         font-weight: bold;
         // text-align: left;
         a{
-            color: #FFF;
+            color: #FFF !important;
             margin-left: 10px;
             text-decoration: none;
         }

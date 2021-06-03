@@ -1,7 +1,11 @@
 <template lang="html">
     <main class="about-content">
-        <div v-for="promotion in promotions" :key="promotion.id" :id="`${promotion.alias}`">
-
+        <div
+            v-for="(promotion, index) in promotions"
+            :key="promotion.id"
+            :id="`${promotion.alias}`"
+            class="section"
+            >
             <div class="banner-wrapper">
                 <img :src="`${envAPI}/images/promotions/${promotion.img}`" v-if="!$mobileDetect.mobile()">
                 <img :src="`${envAPI}/images/promotions/${promotion.img_mobile}`" v-else width="100%">
@@ -11,21 +15,33 @@
                             <v-col class="col-md-6">
                                 <h2 class="mb-4 heading-title">{{ promotion.translation.name }}</h2>
                                 <h2 class="mb-4 heading-subtitle">{{ promotion.translation.description }}</h2>
-                                <v-btn
-                                    color="secondary"
-                                    @click="$nuxt.$emit('open-appointment-form')"
-                                >{{ promotion.translation.btn_text }}</v-btn>
+                                <div class="btn-wrapper-promo">
+                                    <v-btn
+                                        color="secondary"
+                                        @click="$nuxt.$emit('open-appointment-form')"
+                                    >{{ promotion.translation.btn_text }}</v-btn>
+                                </div>
                             </v-col>
                         </v-row>
                     </v-container>
                 </div>
             </div>
+
             <v-container class="text-center">
                 <v-row align="center" justify="center">
                     <h4 class="uppercase-title">{{ trans.General.viewPromoDetails }}</h4>
                 </v-row>
 
-                <div v-for="(section, index) in promotion.promo_sections" :key="index" v-if="!$mobileDetect.mobile()">
+                <div v-for="(section, indexSec) in promotion.promo_sections" :key="indexSec" v-if="$mobileDetect.mobile()">
+                    <v-row align="center" justify="center" class="promo-section">
+                        <v-col cols="12" md="5" sm="12" xs="12">
+                            <img class="promo-section-image" :src="`${envAPI}/images/promotions/${section.image}`" alt="">
+                        </v-col>
+                        <v-col cols="12" md="7" sm="12" xs="12" class="container-section" v-html="section.translation.body"></v-col>
+                    </v-row>
+                </div>
+
+                <div v-for="(section, index) in promotion.promo_sections" :key="index"  v-if="!$mobileDetect.mobile()">
                     <v-row v-if="index % 2 == 0" align="center" justify="center" class="promo-section">
                         <v-col cols="12" md="5" sm="12" xs="12">
                             <img class="promo-section-image" :src="`${envAPI}/images/promotions/${section.image}`" alt="">
@@ -37,15 +53,6 @@
                         <v-col cols="12" md="5" sm="12" xs="12">
                             <img class="promo-section-image" :src="`${envAPI}/images/promotions/${section.image}`" alt="">
                         </v-col>
-                    </v-row>
-                </div>
-
-                <div v-for="(section, index) in promotion.promo_sections" :key="index" v-else>
-                    <v-row v-if="index % 2 == 0" align="center" justify="center" class="promo-section">
-                        <v-col cols="12" md="5" sm="12" xs="12">
-                            <img class="promo-section-image" :src="`${envAPI}/images/promotions/${section.image}`" alt="">
-                        </v-col>
-                        <v-col cols="12" md="7" sm="12" xs="12" class="container-section" v-html="section.translation.body"></v-col>
                     </v-row>
                 </div>
 
@@ -128,6 +135,8 @@ export default {
         }
     },
     data: () => ({
+        activeElement: 0,
+        sectionObserver: null,
         title: '',
         description: '',
         form: {
@@ -153,8 +162,44 @@ export default {
     mounted(){
         this.title = this.trans.PageNames.defaultPageSeoTitle
         this.description = this.trans.PageNames.defaultPageSeoDesc
+        // this.observeSections()
+        // window.addEventListener('scroll', this.handleScroll);
     },
     methods: {
+        handleScroll() {
+            let scrollY = window.scrollY;
+            let visible = document.documentElement.clientHeight;
+            let pageHeight = document.documentElement.scrollHeight - 1500;
+
+            // console.log('scroll');
+            // console.log(scrollY, visible, pageHeight);
+        },
+        observeSections() {
+            try {
+                this.sectionObserver.disconnect()
+            } catch (error) {}
+
+            const options = {
+                rootMargin: '0px 0px',
+                threshold: 0
+            }
+            this.sectionObserver = new IntersectionObserver(this.sectionObserverHandler, options)
+
+            // Observe each section
+            const sections = document.querySelectorAll('.section')
+            sections.forEach(section => {
+                this.sectionObserver.observe(section)
+            })
+        },
+        sectionObserverHandler (entries) {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    const sectionId = entry.target.id
+                    // Push sectionId to router here
+                    this.$router.push({ name: this.$route.name, hash: `#${sectionId}` })
+                }
+            }
+        },
         submitFeedback(promotion) {
             const ref = 'feedBackForm_' + promotion.id
             if (this.$refs.[ref][0].validate()) {
@@ -292,14 +337,18 @@ export default {
         top: 40%;
         font-size: 1.2rem !important
     }
+    .banner-wrapper img{
+        max-height: 65%;
+    }
     .banner-wrapper .headings{
         position: absolute;
         left: 0px;
-        top: 15%;
+        top: 20%;
         width: 100%;
         height: auto;
     }
     .heading-title{
+        text-align: center;
         padding: 0;
         margin-bottom: 20px;
         margin-top: 30px;
@@ -311,12 +360,16 @@ export default {
         font-family: "Roboto", sans-serif !important;
     }
     .heading-subtitle{
+        text-align: center;
         padding: 0 !important;
         margin-bottom: 50px;
         color: #FFF !important;
         font-size: 19px !important;
         padding: 0 20px;
         line-height: 1.2;
+    }
+    .btn-wrapper-promo{
+        text-align: center;
     }
     .uppercase-title{
         font-size: 20px;
