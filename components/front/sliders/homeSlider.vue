@@ -28,7 +28,6 @@
                       </v-container>
                   </div>
                   <img :src="`${envAPI}/images/promotions/${promotion.img}`" alt="">
-
               </a>
         </slick>
 
@@ -42,15 +41,15 @@
                       <v-row
                           class="fill-height-home-slider">
                           <v-col md12 class="text-center mobile-headding-area">
-                              <div class="text-center c-title">
+                              <div class="c-title">
                                   {{ promotion.translation.name }}
                               </div>
-                              <div class="text-center subtitle">
+                              <div class="subtitle">
                                   {{ promotion.translation.description }}
                               </div>
                               <v-btn
                                   color="secondary"
-                                  :to="`/${language.lang}/promotions#promotion-${promotion.id}`"
+                                  :to="`/${language.lang}/promotions#${promotion.alias}`"
                               >{{ promotion.translation.btn_text }}</v-btn>
                           </v-col>
                       </v-row>
@@ -132,7 +131,7 @@ export default {
 .c-title{
     margin-bottom: 20px;
     color: #FFF !important;
-    font-size: 50px !important;
+    font-size: 45px !important;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.0073529412em !important;

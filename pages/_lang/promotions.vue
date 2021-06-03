@@ -3,12 +3,8 @@
         <div v-for="promotion in promotions" :key="promotion.id" :id="`${promotion.alias}`">
 
             <div class="banner-wrapper">
-                <v-img
-                    v-if="!$mobileDetect.mobile()"
-                    :src="`${envAPI}/images/promotions/${promotion.img}`"
-                    aspect-ratio="2"
-                ></v-img>
-                <img width="100%" v-else :src="`${envAPI}/images/promotions/${promotion.img_mobile}`">
+                <img :src="`${envAPI}/images/promotions/${promotion.img}`" v-if="!$mobileDetect.mobile()">
+                <img :src="`${envAPI}/images/promotions/${promotion.img_mobile}`" v-else width="100%">
                 <div class="headings">
                     <v-container>
                         <v-row>
@@ -28,24 +24,34 @@
                 <v-row align="center" justify="center">
                     <h4 class="uppercase-title">{{ trans.General.viewPromoDetails }}</h4>
                 </v-row>
-                <div v-for="(section, index) in promotion.promo_sections" :key="index">
-                    <v-row v-if="index % 2 == 0" align="center" justify="center">
-                        <v-col cols="12" md="4" sm="12" xs="12">
+
+                <div v-for="(section, index) in promotion.promo_sections" :key="index" v-if="!$mobileDetect.mobile()">
+                    <v-row v-if="index % 2 == 0" align="center" justify="center" class="promo-section">
+                        <v-col cols="12" md="5" sm="12" xs="12">
                             <img class="promo-section-image" :src="`${envAPI}/images/promotions/${section.image}`" alt="">
                         </v-col>
-                        <v-col cols="12" md="8" sm="12" xs="12" class="container-section" v-html="section.translation.body"></v-col>
+                        <v-col cols="12" md="7" sm="12" xs="12" class="container-section" v-html="section.translation.body"></v-col>
                     </v-row>
-                    <v-row v-else align="center" justify="center">
-                        <v-col cols="12" md="8" sm="12" xs="12" class="container-section" v-html="section.translation.body"></v-col>
-                        <v-col cols="12" md="4" sm="12" xs="12">
+                    <v-row v-else align="center" justify="center" class="promo-section">
+                        <v-col cols="12" md="7" sm="12" xs="12" class="container-section" v-html="section.translation.body"></v-col>
+                        <v-col cols="12" md="5" sm="12" xs="12">
                             <img class="promo-section-image" :src="`${envAPI}/images/promotions/${section.image}`" alt="">
                         </v-col>
                     </v-row>
                 </div>
+
+                <div v-for="(section, index) in promotion.promo_sections" :key="index" v-else>
+                    <v-row v-if="index % 2 == 0" align="center" justify="center" class="promo-section">
+                        <v-col cols="12" md="5" sm="12" xs="12">
+                            <img class="promo-section-image" :src="`${envAPI}/images/promotions/${section.image}`" alt="">
+                        </v-col>
+                        <v-col cols="12" md="7" sm="12" xs="12" class="container-section" v-html="section.translation.body"></v-col>
+                    </v-row>
+                </div>
+
                 <v-row align="center" justify="center">
                     <v-col cols="12" md="8" sm="12" xs="12">
                         <h4 class="minifed-title">
-                            <!-- VĂ INTERESEAZĂ ACEST SERVICIU? LĂSAȚI CONTACTELE DVS. MAI JOS ȘI VĂ CONTACTĂM IMEDIAT: -->
                             {{ trans.General.contactYouMessage }}
                         </h4>
                     </v-col>
@@ -58,7 +64,8 @@
                     <v-row align="center" justify="center" class="feed-back-promo">
                         <v-col cols="12" sm="6" md="3">
                             <v-text-field
-                                label="Full Name"
+                                class="name-filed-input"
+                                :label="trans.ContactsAndForms.labelName"
                                 outlined
                                 v-model="form.name"
                                 :rules="nameRules"
@@ -67,7 +74,7 @@
                         <v-col cols="12" sm="6" md="3">
                             <v-text-field
                                 type="number"
-                                label="Phone"
+                                :label="trans.ContactsAndForms.labelPhone"
                                 outlined
                                 v-model="form.phone"
                                 :rules="phoneRules"
@@ -79,42 +86,16 @@
                             </v-btn>
                         </v-col>
                         <v-col cols="12" class="phone-promo-area">
-                            <span>sau</span>
+                            <span>{{ trans.General.or }}</span>
                         </v-col>
                         <v-col cols="12" class="bottom-spacer">
-                            <v-btn color="secondary" width="300" to="tel:+40746150435" @click="submitFeedback(promotion)">
+                            <v-btn color="secondary" width="300" :href="`tel:${trans.ContactsAndForms.companyMainPhone1}`">
                                 {{ trans.General.callNow }}
                             </v-btn>
                         </v-col>
                     </v-row>
                 </v-form>
             </v-container>
-                <!-- <v-container>
-                    <v-row align="center" justify="center">
-                        <v-expansion-panels v-if="promotion.translation.body">
-                            <v-expansion-panel>
-
-                                <v-expansion-panel-header class="text-center justify-center accordion-title">
-                                    {{ trans.General.viewPromoDetails }}
-                                    <template v-slot:actions>
-                                        <v-icon color="primary">
-                                            $expand
-                                        </v-icon>
-                                    </template>
-                                </v-expansion-panel-header>
-                                <v-expansion-panel-content>
-                                    <div v-html="promotion.translation.body">
-
-                                    </div>
-                                </v-expansion-panel-content>
-                            </v-expansion-panel>
-                        </v-expansion-panels>
-                    </v-row>
-                </v-container> -->
-            <!-- <div class="text-center contact-btns"><br>
-                <v-btn class="-full-width" color="secondary" href="#experts-area">{{ trans.HP.hpDiscussLive }}</v-btn>
-                <v-btn class="-full-width" color="info" @click="$nuxt.$emit('open-appointment-form')">{{ trans.ContactsAndForms.promosFormSectionBtnText }}</v-btn>
-            </div> -->
         </div>
 
         <div id="experts-area">
@@ -204,7 +185,6 @@ export default {
 }
 
 .contact-btns{
-    // background-color: $custom_blue;
     color: #FFF;
     padding-bottom: 40px;
 }
@@ -244,8 +224,9 @@ export default {
 }
 .uppercase-title{
     text-transform: uppercase;
-    margin: 20px 0;
-    font-size: 1.5rem;
+    margin: 40px 0;
+    font-size: 1.7rem;
+    color: $custom_blue;
 }
 .promo-section-image{
     width: 100%;
@@ -253,6 +234,7 @@ export default {
 .minifed-title{
     text-transform: uppercase;
     font-size: 20px;
+    color: $custom_blue;
 }
 .feed-back-promo{
     margin-top: 30px;
@@ -278,7 +260,30 @@ export default {
 .bottom-spacer{
     margin-bottom: 30px;
 }
+.promo-section{
+    margin-bottom: 40px;
+}
+.container-section{
+    text-align: left;
+    padding-left: 34px;
+    ul{
+        margin-top: 20px;
+        margin-left: 20px;
+        li{
+            color: #4f5c65;
+            padding-top: 5px;
+    padding-bottom: 5px;
+        }
+    }
+    p strong{
+        font-size: 26px;
+        color: $custom_blue;
+    }
+}
 @media (max-width: 991px) {
+    .minifed-title{
+        text-align: center;
+    }
     .-full-width{
         width: 90%;
         margin-bottom: 9px;
@@ -295,19 +300,17 @@ export default {
         height: auto;
     }
     .heading-title{
-        text-align: center;
         padding: 0;
         margin-bottom: 20px;
         margin-top: 30px;
         color: #FFF !important;
-        font-size: 32px !important;
+        font-size: 28px !important;
         font-weight: 400;
         line-height: 1.2;
         letter-spacing: 0.0073529412em !important;
         font-family: "Roboto", sans-serif !important;
     }
     .heading-subtitle{
-        text-align: center;
         padding: 0 !important;
         margin-bottom: 50px;
         color: #FFF !important;
@@ -315,15 +318,32 @@ export default {
         padding: 0 20px;
         line-height: 1.2;
     }
-}
-.container-section{
-    text-align: left;
-    padding-left: 24px;
-    ul{
-        margin-left: 30px;
+    .uppercase-title{
+        font-size: 20px;
+        margin: 20px 0;
     }
-    p strong{
-        font-size: 18px;
+    .container-section{
+        padding-left: 15px;
+    }
+    .container-section p strong{
+        font-size: 22px;
+        line-height: 1;
+    }
+    .promo-section{
+        margin-bottom: 20px;
+    }
+    .feed-back-promo .phone-promo-area{
+        text-align: center;
+    }
+    .feed-back-promo .btn-promo-area{
+        text-align: center;
+    }
+    .bottom-spacer{
+        text-align: center;
+    }
+    .name-filed-input{
+        margin-bottom: -31px !important;
     }
 }
+
 </style>

@@ -107,6 +107,9 @@
             </v-card-text>
         </v-card>
     </v-container>
+    <div class="phone-persistent" v-if="$mobileDetect.mobile()">
+        {{ trans.General.callNow }}: <a :href="`tel:${trans.ContactsAndForms.companyMainPhone1}`">{{ trans.ContactsAndForms.companyMainPhone1 }}</a>
+    </div>
 </v-footer>
 </template>
 
@@ -181,5 +184,21 @@ export default {
     }
     .footer-link{
         color: #FFF !important;
+    }
+    .phone-persistent{
+        position: fixed;
+        bottom: 3px;
+        width: 100%;
+        left: 0;
+        background-color: $custom_blue;
+        padding: 10px;
+        z-index: 1;
+        font-weight: bold;
+        // text-align: left;
+        a{
+            color: #FFF;
+            margin-left: 10px;
+            text-decoration: none;
+        }
     }
 </style>
