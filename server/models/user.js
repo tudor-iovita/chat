@@ -98,7 +98,11 @@ const schema = new Schema({
     },
     sessionDate: {
         type: Date,
-        default: null
+        default: 0
+    },
+    sessionDuration: {
+        type: String,
+        default: 0
     },
 })
 

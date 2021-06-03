@@ -12,9 +12,9 @@
                 <div class="headings">
                     <v-container>
                         <v-row>
-                            <v-col class="col-md-6">
+                            <v-col class="col-md-7">
                                 <h2 class="mb-4 heading-title">{{ promotion.translation.name }}</h2>
-                                <h2 class="mb-4 heading-subtitle">{{ promotion.translation.description }}</h2>
+                                <p class="mb-4 heading-subtitle">{{ promotion.translation.description }}</p>
                                 <div class="btn-wrapper-promo">
                                     <v-btn
                                         color="secondary"
@@ -46,10 +46,12 @@
                         <v-col cols="12" md="5" sm="12" xs="12">
                             <img class="promo-section-image" :src="`${envAPI}/images/promotions/${section.image}`" alt="">
                         </v-col>
-                        <v-col cols="12" md="7" sm="12" xs="12" class="container-section" v-html="section.translation.body"></v-col>
+                        <v-col cols="12" md="2" sm="12" xs="12"></v-col>
+                        <v-col cols="12" md="5" sm="12" xs="12" class="container-section" v-html="section.translation.body"></v-col>
                     </v-row>
                     <v-row v-else align="center" justify="center" class="promo-section">
-                        <v-col cols="12" md="7" sm="12" xs="12" class="container-section" v-html="section.translation.body"></v-col>
+                        <v-col cols="12" md="5" sm="12" xs="12" class="container-section" v-html="section.translation.body"></v-col>
+                        <v-col cols="12" md="2" sm="12" xs="12"></v-col>
                         <v-col cols="12" md="5" sm="12" xs="12">
                             <img class="promo-section-image" :src="`${envAPI}/images/promotions/${section.image}`" alt="">
                         </v-col>
@@ -97,7 +99,7 @@
                         </v-col>
                         <v-col cols="12" class="bottom-spacer">
                             <v-btn color="secondary" width="300" :href="`tel:${trans.ContactsAndForms.companyMainPhone1}`">
-                                {{ trans.General.callNow }}
+                                {{ trans.General.callNow }} {{ trans.ContactsAndForms.companyMainPhone1 }}
                             </v-btn>
                         </v-col>
                     </v-row>
@@ -168,11 +170,28 @@ export default {
     methods: {
         handleScroll() {
             let scrollY = window.scrollY;
-            let visible = document.documentElement.clientHeight;
-            let pageHeight = document.documentElement.scrollHeight - 1500;
-
+            // let visible = document.documentElement.clientHeight;
+            // let pageHeight = document.documentElement.scrollHeight;
+            var elmnt = document.getElementById("experts-area");
             // console.log('scroll');
-            // console.log(scrollY, visible, pageHeight);
+            console.log(scrollY, elmnt.offsetTop);
+
+            if (scrollY >= elmnt.offsetTop - 200) {
+                if (this.activeElement === this.promotions.length - 1) {
+                    this.activeElement = this.promotions.length - 1
+                }else{
+                    this.activeElement = this.activeElement + 1
+                }
+            }
+
+            if (scrollY <= (elmnt.offsetTop - 500) && this.activeElement != 0) {
+                if (this.activeElement === 0) {
+                    this.activeElement = 0
+                }else{
+                    this.activeElement = this.activeElement - 1
+                }
+            }
+
         },
         observeSections() {
             try {
@@ -255,7 +274,7 @@ export default {
 .heading-title{
     margin-bottom: 20px;
     color: #FFF !important;
-    font-size: 45px !important;
+    font-size: 40px !important;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.0073529412em !important;
@@ -338,7 +357,7 @@ export default {
         font-size: 1.2rem !important
     }
     .banner-wrapper img{
-        max-height: 65%;
+        max-height: 65vh;
     }
     .banner-wrapper .headings{
         position: absolute;
@@ -353,7 +372,7 @@ export default {
         margin-bottom: 20px;
         margin-top: 30px;
         color: #FFF !important;
-        font-size: 28px !important;
+        font-size: 24px !important;
         font-weight: 400;
         line-height: 1.2;
         letter-spacing: 0.0073529412em !important;
@@ -364,7 +383,7 @@ export default {
         padding: 0 !important;
         margin-bottom: 50px;
         color: #FFF !important;
-        font-size: 19px !important;
+        font-size: 18px !important;
         padding: 0 20px;
         line-height: 1.2;
     }

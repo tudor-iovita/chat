@@ -153,9 +153,9 @@ export default {
     .c-title{
         padding: 0;
         margin-bottom: 20px;
-        margin-top: 30px;
+        margin-top: 10px;
         color: #FFF !important;
-        font-size: 27px !important;
+        font-size: 24px !important;
         font-weight: 400;
         line-height: 1.2;
         letter-spacing: 0.0073529412em !important;
@@ -165,7 +165,7 @@ export default {
         padding: 0 !important;
         margin-bottom: 20px;
         color: #FFF !important;
-        font-size: 19px !important;
+        font-size: 18px !important;
         padding: 0 20px;
         line-height: 1.2;
     }

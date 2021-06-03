@@ -373,18 +373,25 @@ class UserController {
     async setUserOnline(req, res) {
         try {
             const {userId, type} = req.body
-            // let inverseType = 'client'
+            const user = await User.findOne({_id: userId})
 
-            await User.findOneAndUpdate({_id: userId}, {$set: {online: true}})
+            // let sessionDuration = user.sessionDuration
+            //
+            // if (user.sessionDate) {
+                let dateOne = new Date(user.sessionDate);
+                let dateTwo = Date.now();
+
+                let msDifference =  dateTwo - dateOne;
+                let sessionDuration = Math.floor(msDifference/1000/60);
+            // }
+
+            await User.findOneAndUpdate({_id: userId}, {$set: {online: true, sessionDuration: sessionDuration}})
 
             if (type === 'client') {
                 await UserAction.findOneAndUpdate({userId: userId}, {$set: {online: true}})
             }
-            // const users = await UserService.getUsers(req.body, inverseType)
-            // const actions = await UserService.getUsersActions()
 
-            // return res.status(200).json({users, actions})
-            return res.status(200).json(true)
+            return res.status(200).json(sessionDuration)
         } catch (e) {
             return res.status(505).json({message: `Error UserController@setUserOnline ${e}`})
         }

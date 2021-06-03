@@ -94,13 +94,12 @@
                                                 <span>{{ item.visitsQty }}</span>
                                             </td>
                                             <td>
-                                                <small v-if="item.userId.sessionDate">
-                                                    {{ getMinutesBetweenDates(item.userId.sessionDate) }}
-                                                    mins
-                                                </small>
-                                                <small v-else>
-                                                    ---
-                                                </small>
+                                                <span v-if="item.userId.sessionDuration == 0">
+                                                    ~30 sec
+                                                </span>
+                                                <span v-else>
+                                                    {{ item.userId.sessionDuration }} min
+                                                </span>
                                             </td>
                                             <td>
                                                 <small>{{ getTimeAgo(item.lastVisit) }}</small>

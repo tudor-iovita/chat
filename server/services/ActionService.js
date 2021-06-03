@@ -6,7 +6,12 @@ class ActionService {
 
     async setOfflineUsers() {
         try {
+            // await User.updateMany(
+            //     {online: false},
+            //     {$set: {sessionDate: null}}
+            // )
             await User.updateMany({online: true}, {$set: {online: false}})
+
             await userAction.updateMany({online: true}, {$set: {online: false}})
         } catch (e) {
             console.log(e)
@@ -56,14 +61,16 @@ class ActionService {
         const findAction = await userAction.findOne({userId: payload.userId})
         const findUser = await User.findOne({_id: payload.userId})
         let sessionDate = findUser.sessionDate
+        let sessionDuration= findUser.sessionDuration
         let action = null
 
-        if (!findUser.sessionDate) {
+        if (!findUser.online) {
             sessionDate =  Date.now()
+            sessionDuration = 0
         }
 
         await User.findOneAndUpdate(
-            {_id:  payload.userId}, { $set: { sessionDate: sessionDate } }
+            {_id:  payload.userId}, { $set: { sessionDate: sessionDate, sessionDuration: sessionDuration } }
         )
 
         if (findAction) {
