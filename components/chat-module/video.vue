@@ -248,6 +248,7 @@ export default {
             this.$socket.emit('endCall', data)
         },
         acceptCall() {
+            this.setUserCallStatus({userId: this.user._id, status: 'Accepted'})
             this.restartStatuses(true)
             this.dialogIn = false
             this.setVideoInterlocuitor(this.callFrom)
@@ -282,6 +283,7 @@ export default {
             this.sendMessage(this.callUser._id, this.user._id, message, status)
         },
         rejectIncomingCall() { //reject call
+            this.setUserCallStatus({userId: this.user._id, status: 'Refused'})
             const message = 'Rejected Call'
             const status = 'rejected'
             this.endCall()

@@ -102,6 +102,7 @@ export default {
 
                 room.on('trackAdded', track => {
                     if (track.kind === 'audio') {
+                        console.log('track kind');
                         const audioElement = track.attach();
                         audioElement.setSinkId(audioOutputDevice.deviceId).then(() => {
                             document.body.appendChild(audioElement);
@@ -112,6 +113,11 @@ export default {
                 room.participants.forEach(participant => {
                     participant.on('trackSubscribed', track => {
                         remoteVideo.appendChild(track.attach())
+                        console.log('track kind2');
+                        const audioElement = track.attach();
+                        audioElement.setSinkId(audioOutputDevice.deviceId).then(() => {
+                            document.body.appendChild(audioElement);
+                        });
                     })
                 })
 
