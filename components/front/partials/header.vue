@@ -63,7 +63,7 @@
                 <template v-slot:append>
                     <div class="pa-2 mb-4">
                         <v-btn color="secondary" outlined block v-if="!$auth.loggedIn" @click="$nuxt.$emit('openLoginDialog')">
-                            sign in
+                            {{ trans.ContactsAndForms.authSignIn }}
                         </v-btn>
                         <v-btn color="secondary" outlined block v-else @click.stop="cabinetDrawer = !cabinetDrawer">
                             Profile
@@ -279,7 +279,7 @@
                                         <span class="sign-in-btn" v-if="!$auth.loggedIn"
                                               @click="$nuxt.$emit('openLoginDialog')">
                                             <v-icon dark>mdi-account</v-icon>
-                                            Sign In
+                                            {{ trans.ContactsAndForms.authSignIn }}
                                         </span>
                                         <span v-else>
                                         <v-icon dark>mdi-account</v-icon>

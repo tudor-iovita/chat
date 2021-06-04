@@ -156,6 +156,9 @@ export const actions = {
         await chatApi.getUnreadedMessages(id, response => commit('refreshUnreadMessages', response))
     },
 
+    async setUserCallStatus({ commit }, data) {
+        await chatApi.setUserCallStatus(data)
+    },
 }
 
 export const getters = {

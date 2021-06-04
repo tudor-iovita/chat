@@ -104,6 +104,10 @@ const schema = new Schema({
         type: String,
         default: 0
     },
+    callStatus: {
+        type: String,
+        default: null
+    },
 })
 
 module.exports = model('users', schema)

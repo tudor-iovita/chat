@@ -83,7 +83,15 @@ export default {
                 this.connectToRoom()
             })
         },
+
         async connectToRoom() {
+             let audioOutputDevice;
+
+            await navigator.mediaDevices.enumerateDevices().then(devices => {
+                audioOutputDevice = devices.find(device => device.kind === 'audiooutput');
+                // return connect(this.accessToken, { name: this.room });
+            })
+
             await connect(this.accessToken, {name: this.room}).then(room => {
                 const localVideo = this.$refs["local-video"];
                 const remoteVideo = this.$refs["remote-video"];
@@ -92,6 +100,15 @@ export default {
                 createLocalVideoTrack().then(track => {
                     localVideo.appendChild(track.attach())
                 })
+
+                room.on('trackAdded', track => {
+                    if (track.kind === 'audio') {
+                        const audioElement = track.attach();
+                        audioElement.setSinkId(audioOutputDevice.deviceId).then(() => {
+                            document.body.appendChild(audioElement);
+                        });
+                    }
+                });
 
                 room.participants.forEach(participant => {
                     participant.on('trackSubscribed', track => {

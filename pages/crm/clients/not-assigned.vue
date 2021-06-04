@@ -125,6 +125,9 @@
                                                 </span>
                                             </td>
                                             <td>
+                                                <small>{{ item.userId.callStatus }}</small>
+                                            </td>
+                                            <td>
                                                 <a href="#" @click="deleteItem(item.userId)">
                                                     <v-icon color="#F44336">mdi-delete</v-icon>
                                                 </a>
@@ -177,6 +180,7 @@ export default {
                 {text: 'On page', value: 'page'},
                 {text: 'Assign', value: 'assign'},
                 {text: 'Contact', value: 'contact'},
+                {text: 'Call Status', value: 'callStatus'},
                 {text: 'Delete', value: 'delete'},
             ],
         },

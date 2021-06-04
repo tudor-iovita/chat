@@ -396,6 +396,19 @@ class UserController {
             return res.status(505).json({message: `Error UserController@setUserOnline ${e}`})
         }
     }
+
+    async chageCallStatus(req, res) {
+        try {
+            const {userId, status} = req.body
+
+            await User.findOneAndUpdate({_id: userId},
+                {$set: {callStatus: status}})
+
+            return res.status(200).json(true)
+        } catch (e) {
+            return res.status(505).json({message: `Error UserController@chageCallStatus ${e}`})
+        }
+    }
 }
 
 module.exports = function () {

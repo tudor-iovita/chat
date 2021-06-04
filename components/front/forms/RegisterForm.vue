@@ -7,7 +7,7 @@
         <v-text-field
             v-model="form.name"
             :rules="nameRules"
-            label="Name"
+            :label="trans.ContactsAndForms.labelName"
             required
             ></v-text-field>
         <v-text-field
@@ -20,33 +20,33 @@
             :type="'number'"
             v-model="form.phone"
             :rules="phoneRules"
-            label="Phone"
+            :label="trans.ContactsAndForms.labelPhone"
             required
             ></v-text-field>
         <v-text-field
             v-model="form.password"
             :rules="passwordRules"
             :type="'password'"
-            label="Password"
+            :label="trans.ContactsAndForms.labelPassword"
             required
             ></v-text-field>
         <v-text-field
             v-model="form.confirmPassword"
             :rules="confirmPasswordRules"
             :type="'password'"
-            label="Confirm Password"
+            :label="trans.ContactsAndForms.labelConfirmPassword"
             required
             ></v-text-field>
 
         <v-checkbox v-model="form.agreement" :rules="agreementRules">
             <template v-slot:label>
                 <div>
-                    Am citit si sunt deacord cu colectarea si procesarea datelor mele personale impreuna cu
+                    {{ trans.ContactsAndForms.authAgree }}
                     <a target="_blank"
                         :href="`ro/terms`"
                         @click.stop
                         >
-                    Termenii si condiții
+                     {{ trans.ContactsAndForms.authTermsAndConditiions }}
                     </a>
                 </div>
             </template>
@@ -64,7 +64,7 @@
             class="mr-4 full-width"
             @click="register()"
             >
-            Register
+            {{ trans.ContactsAndForms.authRegister }}
         </v-btn>
     </v-form>
 </template>

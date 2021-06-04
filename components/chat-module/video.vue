@@ -10,6 +10,7 @@
             persistent
             transition="dialog-bottom-transition"
             >
+
             <v-card v-if="videoInterlocuitor">
                 <v-toolbar dark color="primary">
                     <v-icon class="minify-window" @click="minifyWindow()">mdi-chevron-down</v-icon>
@@ -50,7 +51,7 @@
             persistent
             max-width="400"
             >
-            <v-card class="call-area-in" align="center" justify="center">
+            <v-card class="call-area-in" align="center" justify="center" v-if="accepted">
                 <h3>Incoming call</h3> <br>
                 <p v-if="callFrom">{{ callFrom.name }}</p>
                 <div>
@@ -75,6 +76,25 @@
                     <v-icon dark>mdi-phone-hangup</v-icon>
                 </v-btn>
             </v-card>
+            <v-card class="call-area-in" align="center" justify="center" v-else>
+                <div class="call-allert" v-if="callFrom">
+                    Veti fi apelat de {{ callFrom.name }} in {{ allertConter }} sec
+                </div>
+                <v-btn
+                    @click="acceptRequestToCall()"
+                    class="mx-2"
+                    dark large color="green"
+                    >
+                    Accept
+                </v-btn>
+                <v-btn
+                    class="mx-2"
+                    dark large color="red"
+                    @click="rejectRequestToCall()"
+                    >
+                    Refuz
+                </v-btn>
+            </v-card>
         </v-dialog>
 
         <Minified
@@ -94,6 +114,8 @@ import Minified from '@/components/chat-module/video/minified'
 export default {
     props: ['user', 'mode'],
     data: () => ({
+        allertConter: 5,
+        accepted: false,
         dialogOut: false,
         dialogIn: false,
         minifiedDialog: false,
@@ -131,8 +153,6 @@ export default {
                     this.audio.pause();
                     this.audio.currentTime = 0;
                     this.resetTimer()
-                    // const message = 'Call Rejected'
-                    // this.sendMessage(this.callUser._id, this.user._id, message, 'rejected')
                 }
             }, 2000)
         },
@@ -145,9 +165,20 @@ export default {
             }
         },
         calling() {
+            this.accepted = false
             if (this.calling === true) {
+                this.setUserCallStatus({userId: this.user._id, status: 'No answer'})
+                this.allertConter = 5
                 this.dialogIn = true
                 this.audio.play();
+                const timer = setInterval(() => {
+                    if (this.allertConter > 0) {
+                        this.allertConter--
+                    }else{
+                        clearInterval(timer)
+                        this.accepted = true
+                    }
+                }, 1000)
             }else{
                 this.dialogIn = false
                 this.dialogOut = false
@@ -183,8 +214,17 @@ export default {
             restartStatuses : 'dialog/restartStatuses',
             confirmCall : 'dialog/confirmCall',
             setVideoInterlocuitor: 'dialog/setVideoInterlocuitor',
-            createMessage: 'dialog/createMessage'
+            createMessage: 'dialog/createMessage',
+            setUserCallStatus: 'dialog/setUserCallStatus'
         }),
+        acceptRequestToCall() {
+            this.setUserCallStatus({userId: this.user._id, status: 'Accepted'})
+            this.acceptCall()
+        },
+        rejectRequestToCall() {
+            this.setUserCallStatus({userId: this.user._id, status: 'Refused'})
+            this.rejectIncomingCall()
+        },
         minifyWindow() {
             this.dialogOut = false
             this.minifiedDialog = true
@@ -218,12 +258,10 @@ export default {
         },
         resetTimer() {
             clearInterval(this.iterval)
-            console.log('reset')
             this.timer.seted = false
             this.timer.seconds = 0
             this.timer.minutes = 0
             this.timer.hours = 0
-            console.log(this.timer)
         },
         runTimer() {
             this.resetTimer()
@@ -329,5 +367,9 @@ export default {
             font-size: 19px;
             font-weight: bold;
         }
+    }
+    .call-allert{
+        margin-bottom: 30px;
+        font-weight: bold;
     }
 </style>

@@ -7,14 +7,14 @@
         <v-text-field
             v-model="form.email"
             :rules="emailRules"
-            label="E-mail"
+            :label="trans.ContactsAndForms.labelEmail"
             required
             ></v-text-field>
         <v-text-field
             v-model="form.password"
             :rules="passwordRules"
             :type="'password'"
-            label="Password"
+            :label="trans.ContactsAndForms.labelPassword"
             required
             ></v-text-field>
         <v-alert type="error" v-if="error">
@@ -26,7 +26,7 @@
             class="mr-4 full-width"
             @click="login()"
             >
-            LogIn
+            {{ trans.ContactsAndForms.authLogin }}
         </v-btn>
     </v-form>
 </template>
@@ -56,6 +56,9 @@ export default {
     mounted () {
         this.form.valid = false
     },
+    computed: mapGetters({
+        trans: 'getTranslations',
+    }),
     methods: {
         async login() {
             if (this.$refs.form.validate()) {
