@@ -85,7 +85,7 @@ export default {
         },
 
         async connectToRoom() {
-             let audioOutputDevice;
+            let audioOutputDevice;
 
             await navigator.mediaDevices.enumerateDevices().then(devices => {
                 audioOutputDevice = devices.find(device => device.kind === 'audiooutput');

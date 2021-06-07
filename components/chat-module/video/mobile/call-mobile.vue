@@ -65,6 +65,12 @@ export default {
         $nuxt.$on('endVideoChat', () => {
             this.activeRoom.disconnect()
         })
+
+        $nuxt.$on('switchSpeaker', () => {
+            console.log(this.activeRoom);
+            // this.activeRoom.trackAdded()
+        })
+
         this.startVideConference()
         document.getElementById('my-video-chat-window').style.display = "none";
     },
@@ -91,7 +97,9 @@ export default {
                 // return connect(this.accessToken, { name: this.room });
             })
 
-            await connect(this.accessToken, { name: this.room }).then(room => {
+            await connect(this.accessToken, { name: this.room, audio: true,
+                    video: { width: 640 },
+                    dominantSpeaker: true }).then(room => {
                 const localVideo = this.$refs["local-video"];
                 const remoteVideo = this.$refs["remote-video"];
                 this.activeRoom = room;
@@ -100,24 +108,30 @@ export default {
                     localVideo.appendChild(track.attach())
                 })
 
-                room.on('trackAdded', track => {
+                room.on('trackSubscribed', track => {
                     if (track.kind === 'audio') {
-                        console.log('track kind');
+                        console.log('vldfml');
                         const audioElement = track.attach();
                         audioElement.setSinkId(audioOutputDevice.deviceId).then(() => {
                             document.body.appendChild(audioElement);
                         });
                     }
-                })
+                });
+
+                // room.on('trackAdded', track => {
+                //     if (track.kind === 'audio') {
+                //         console.log('track kind');
+                //         const audioElement = track.attach();
+                //         audioElement.setSinkId(audioOutputDevice.deviceId).then(() => {
+                //             document.body.appendChild(audioElement);
+                //         });
+                //     }
+                // })
 
                 room.participants.forEach(participant => {
                     participant.on('trackSubscribed', track => {
                         remoteVideo.appendChild(track.attach())
-                        console.log('track kind2');
-                        const audioElement = track.attach();
-                        audioElement.setSinkId(audioOutputDevice.deviceId).then(() => {
-                            document.body.appendChild(audioElement);
-                        });
+
                     })
                 })
 
@@ -131,6 +145,17 @@ export default {
                     participant.on('trackSubscribed', track => {
                         remoteVideo.appendChild(track.attach())
                     })
+                })
+
+                room.on('trackAdded', track => {
+                    if (track.kind === 'audio') {
+                        console.log('track kind');
+                        const audioElement = track.attach();
+                        audioElement.setSinkId(audioOutputDevice.deviceId).then(() => {
+                            console.log(audioElement);
+                            document.body.appendChild(audioElement);
+                        });
+                    }
                 })
 
                 room.on('disconnected', room => {
