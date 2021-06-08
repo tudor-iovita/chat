@@ -409,6 +409,29 @@ class UserController {
             return res.status(505).json({message: `Error UserController@chageCallStatus ${e}`})
         }
     }
+
+    async getRandomEmployee(req, res) {
+        try {
+            const allUsers = await User.find({type: 'employee', online: true})
+            const rand = Math.floor(Math.random() * allUsers.length);
+
+            const user = await User.findOne({type: 'employee', online: true}).skip(rand)
+
+            return res.status(200).json(user)
+        } catch (e) {
+            return res.status(505).json({message: `Error UserController@getRandomEmployee ${e}`})
+        }
+    }
+
+    async setUserBotActivated(req, res) {
+        try {
+            const user = await User.findOneAndUpdate({_id: req.body.id}, {$set: {botActivated: true}}, {new: true})
+            return res.status(200).json(user)
+        } catch (e) {
+            return res.status(505).json({message: `Error UserController@setUserBotActivated ${e}`})
+        }
+    }
+
 }
 
 module.exports = function () {

@@ -108,6 +108,10 @@ const schema = new Schema({
         type: String,
         default: null
     },
+    botActivated: {
+        type: Boolean,
+        default: false,
+    }
 })
 
 module.exports = model('users', schema)

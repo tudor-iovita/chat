@@ -111,6 +111,7 @@
             <experts></experts>
         </div>
         <appointment-form></appointment-form>
+        <chatBot :title="chatBotMessage" v-if="chatBotMessage"/>
 
     </main>
 </template>
@@ -121,6 +122,7 @@ import { mapActions, mapGetters } from 'vuex'
 import Experts from "@/components/front/widgets/expertsWidget.vue"
 import appointmentForm from "@/components/front/forms/appointmentForm.vue"
 import userApi from '@/api/userApi'
+import chatBot from '@/components/chat-module/chat-bot/chatBot'
 
 export default {
     layout: "default",
@@ -137,6 +139,8 @@ export default {
         }
     },
     data: () => ({
+        chatBotMessage: null,
+        promotion: null,
         activeElement: 0,
         sectionObserver: null,
         title: '',
@@ -161,11 +165,13 @@ export default {
         trans: 'getTranslations',
         user: 'chat/getUser',
     }),
-    mounted(){
+    async mounted(){
+        const alias = this.$route.hash
         this.title = this.trans.PageNames.defaultPageSeoTitle
         this.description = this.trans.PageNames.defaultPageSeoDesc
-        // this.observeSections()
-        // window.addEventListener('scroll', this.handleScroll);
+        this.promotion = await this.promotions.find((promo) => promo.alias == alias.substring(1))
+        console.log(this.promotion);
+        this.chatBotMessage = this.trans.General.botMessageTemplate1 + " " + this.promotion.translation.bot_message + '? '+ this.trans.General.botMessageTemplate2
     },
     methods: {
         handleScroll() {
@@ -232,7 +238,7 @@ export default {
             }
         }
     },
-    components: { Experts, appointmentForm }
+    components: { Experts, appointmentForm, chatBot }
 }
 </script>
 

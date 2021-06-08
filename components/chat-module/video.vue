@@ -309,7 +309,6 @@ export default {
                     this.$socket.emit( "createMessage", { message: this.lastMessage, to, from }, data => {})
                 })
             }
-
         }
     }
 }

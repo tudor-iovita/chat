@@ -110,6 +110,11 @@ export const mutations = {
 }
 
 export const actions = {
+
+    createMessageFromSelf({ commit }, data){
+        commit('SOCKET_newMessage', data)
+    },
+
     setInterlocutorMessageUser({ commit }, user) {
         commit('setInterlocutor', user)
     },

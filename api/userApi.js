@@ -49,4 +49,15 @@ export default {
             .then(response => cb(response.data))
             .catch(err => cbError(err.response.data))
     },
+
+    async getRandomEmployee(cb) {
+        await axios.get(`/api/user/random/employee`)
+            .then(response => cb(response.data))
+            .catch(err => cbError(err.response.data))
+    },
+
+    async setUserBotActivated(id, cb) {
+        await axios.post(`/api/user/set/botActivated`, id)
+            .then(response => cb(response.data))
+    },
 }

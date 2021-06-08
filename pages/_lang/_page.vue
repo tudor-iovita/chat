@@ -3,12 +3,14 @@
         <div class="container">
             <div v-html="page.translation.body" v-if="page"></div>
         </div>
+        <chatBot :title="chatBotMessage" v-if="chatBotMessage"/>
     </main>
 </template>
 
 <script>
 
 import { mapActions, mapGetters } from 'vuex'
+import chatBot from '@/components/chat-module/chat-bot/chatBot'
 
 export default {
     layout: "default",
@@ -25,7 +27,8 @@ export default {
         }
     },
     data: () => ({
-        title: '',
+        chatBotMessage: null,
+        title: null,
         description: '',
         page: null
     }),
@@ -39,12 +42,23 @@ export default {
         if (Object.keys(this.page).length === 0) {
             this.$router.push("/")
         }
+        this.chatBotMessage = this.trans.General.botMessageTemplateHP
         this.title = this.page.translation.seo_title || this.trans.PageNames.defaultPageSeoTitle,
         this.description = this.page.translation.seo_description || this.trans.PageNames.defaultPageSeoDesc
+
+        this.setPageName(this.title)
     },
     computed: mapGetters({
         pages: 'getPages',
         trans: 'getTranslations',
-    })
+    }),
+    methods: {
+        ...mapActions({
+            setPageName: 'setPageName'
+        })
+    },
+    components: {
+        chatBot
+    }
 }
 </script>

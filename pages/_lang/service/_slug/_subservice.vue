@@ -113,6 +113,7 @@
             </v-row>
         </v-container>
         <appointment-form></appointment-form>
+        <chatBot :title="chatBotMessage" v-if="chatBotMessage"/>
     </main>
 </template>
 
@@ -121,10 +122,11 @@
 import {mapActions, mapGetters} from 'vuex'
 import contentApi from '@/api/contentApi.js'
 import cartBtn from "@/components/front/cart/cartBtn"
+import chatBot from '@/components/chat-module/chat-bot/chatBot'
 
 export default {
     layout: "default",
-    components: { cartBtn },
+    components: { cartBtn, chatBot },
     head() {
         return {
             title: this.title,
@@ -138,6 +140,7 @@ export default {
         }
     },
     data: () => ({
+        chatBotMessage: null,
         title: '',
         description: '',
         dialog: false,
@@ -180,6 +183,7 @@ export default {
         this.service = await this.allServices.find((serv) => serv.alias == this.$route.params.subservice)
         this.getEmployees()
         window.addEventListener('scroll', this.handleScroll);
+        this.chatBotMessage = this.trans.General.botMessageTemplate1 + " " + this.service.translation.bot_message + '? '+ this.trans.General.botMessageTemplate2
         this.title = this.service.translation.seo_title
         this.description = this.service.translation.seo_description
     },

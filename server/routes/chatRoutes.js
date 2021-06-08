@@ -18,4 +18,8 @@ router.patch('/api/message', MessagesController.update)
 
 router.patch('/api/user/callStatus', UserController.chageCallStatus)
 
+router.get('/api/user/random/employee', UserController.getRandomEmployee)
+
+router.post('/api/user/set/botActivated', UserController.setUserBotActivated)
+
 module.exports = router

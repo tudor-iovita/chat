@@ -23,6 +23,7 @@ export const state = () => ({
     changedEmployee: null,
     test: false,
     ping: false,
+    pageName: '',
 })
 
 export const mutations = {
@@ -68,6 +69,9 @@ export const mutations = {
     SET_EXPERTS(state, experts) {
         state.experts = experts
     },
+    SET_PAGE_NAME(state, pageName) {
+        state.pageName = pageName
+    }
 }
 
 export const actions = {
@@ -111,6 +115,10 @@ export const actions = {
             // commit('admin/SET_CLIENTS', response)
             // commit('SET_EXPERTS', response.users)
         })
+    },
+
+    setPageName({commit}, pageName) {
+        commit('SET_PAGE_NAME', pageName)
     }
 }
 
@@ -127,4 +135,5 @@ export const getters = {
     getExperts: state => state.experts,
     getBanners: state => state.banners,
     getServerPing: state => state.ping,
+    getPageName: state => state.pageName,
 }

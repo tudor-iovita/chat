@@ -48,6 +48,7 @@
             </v-container>
         </section>
         <map-contact></map-contact>
+        <chatBot :title="chatBotMessage" v-if="chatBotMessage"/>
     </main>
 </template>
 
@@ -57,6 +58,7 @@ import { mapGetters, mapActions } from 'vuex'
 import Testimonials from "@/components/front/sliders/testimonialsSlider"
 import Experts from "@/components/front/widgets/expertsWidget.vue"
 import MapContact from "@/components/front/widgets/mapWidget.vue"
+import chatBot from '@/components/chat-module/chat-bot/chatBot'
 
 export default {
     layout: "default",
@@ -73,6 +75,7 @@ export default {
         }
     },
     data: () => ({
+        chatBotMessage: null,
         title: '',
         description: '',
     }),
@@ -80,6 +83,7 @@ export default {
         trans: 'getTranslations'
     }),
     mounted(){
+        this.chatBotMessage = this.trans.General.botMessageTemplateAboutExperts
         this.title = this.trans.PageNames.aboutSeoTitle
         this.description = this.trans.PageNames.aboutSeoDesc
     },
@@ -87,6 +91,7 @@ export default {
         Testimonials,
         MapContact,
         Experts,
+        chatBot,
     }
 }
 </script>

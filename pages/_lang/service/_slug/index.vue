@@ -31,6 +31,7 @@
             </v-container>
         </section>
         <appointment-form></appointment-form>
+        <chatBot :title="chatBotMessage" v-if="chatBotMessage"/>
     </main>
 </template>
 
@@ -38,9 +39,11 @@
 
 import { mapActions, mapGetters } from 'vuex'
 import appointmentForm from "@/components/front/forms/appointmentForm.vue"
+import chatBot from '@/components/chat-module/chat-bot/chatBot'
 
 export default {
     layout: "default",
+    components: { appointmentForm, chatBot },
     head() {
         return {
             title: this.title,
@@ -54,6 +57,7 @@ export default {
         }
     },
     data: () => ({
+        chatBotMessage: null,
         service : null,
         title: '',
         description: '',
@@ -62,6 +66,7 @@ export default {
         services : 'getServices',
         language : 'getLanguage',
         envAPI : 'getEnvAPI',
+        trans: 'getTranslations'
     }),
     watch: {
         async services() {
@@ -73,6 +78,7 @@ export default {
         if (Object.keys(this.service).length === 0) {
             this.$router.push("/")
         }
+        this.chatBotMessage = this.trans.General.botMessageTemplate1 + " " + this.service.translation.bot_message + '? '+ this.trans.General.botMessageTemplate2
         this.title = this.service.translation.seo_title
         this.description = this.service.translation.seo_description
     },

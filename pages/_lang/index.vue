@@ -72,6 +72,7 @@
             </v-container>
         </section>
         <map-contact></map-contact>
+        <chatBot :title="chatBotMessage" v-if="chatBotMessage"/>
     </main>
 </template>
 
@@ -85,6 +86,7 @@ import Banner from '@/components/front/sliders/homeSlider'
 import Experts from '@/components/front/widgets/expertsWidget.vue'
 import Services from '@/components/front/widgets/servicesWidget.vue'
 import MapContact from "@/components/front/widgets/mapWidget.vue"
+import chatBot from '@/components/chat-module/chat-bot/chatBot'
 
 export default {
     layout: "default",
@@ -101,6 +103,7 @@ export default {
         }
     },
     data: () => ({
+        chatBotMessage: null,
         title: '',
         description: '',
     }),
@@ -110,6 +113,7 @@ export default {
         banners: 'getBanners',
     }),
     mounted(){
+        this.chatBotMessage = this.trans.General.botMessageTemplateHP
         this.title = this.trans.PageNames.homeSeoTitle
         this.description = this.trans.PageNames.homeSeoDesc
     },
@@ -123,7 +127,8 @@ export default {
         MapContact,
         Experts,
         Services,
-        Banner
+        Banner,
+        chatBot
     },
 }
 </script>
