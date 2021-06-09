@@ -1,5 +1,4 @@
-<template>
-</template>
+<template></template>
 
 <script>
 
@@ -10,17 +9,25 @@ export default {
     props: ['title'],
     data() {
         return {
-            employee: null
+            employee: null,
+            counter: null,
         }
     },
     computed: mapGetters({
         user: 'chat/getUser',
         lastMessage: 'dialog/getLastMessage',
-        trans: 'getTranslations'
+        trans: 'getTranslations',
+        navigation: 'getNavigations',
     }),
+    beforeDestroy() {
+        if (this.counter) {
+            clearTimeout(this.counter);
+        }
+    },
     mounted() {
         if (!this.user.botActivated) {
-            setTimeout(async () => {
+            const path = this.$nuxt.$route.path
+            this.counter = setTimeout(async (path) => {
                 await this.findEmployee()
                 if (this.employee) {
                     const message = await this.renderMessageTemplate()
@@ -35,7 +42,8 @@ export default {
         ...mapActions({
             createMessage: 'dialog/createMessage',
             createMessageFromSelf: 'dialog/createMessageFromSelf',
-            setUser: 'chat/setUser'
+            setUser: 'chat/setUser',
+            setNavigations: 'setNavigations',
         }),
         renderMessageTemplate() {
             let message = this.trans.General.hi + " " + " " + this.employee.name + " "

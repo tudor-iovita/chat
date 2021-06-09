@@ -76,7 +76,7 @@ export default {
             savePolicyOptions: 'chat/savePolicyOptions',
             switchPolicy: 'chat/switchPolicy'
         }),
-        savePolicy(){
+        savePolicy() {
             const data = {
                 policies: this.policies,
                 userId: this.user._id
@@ -84,6 +84,7 @@ export default {
             this.switchPolicy()
             this.dialog = false
             this.savePolicyOptions(data)
+            this.$socket.emit('refreshUsersData')
         }
     },
     components: {

@@ -24,6 +24,7 @@ export const state = () => ({
     test: false,
     ping: false,
     pageName: '',
+    navigations: 0,
 })
 
 export const mutations = {
@@ -71,6 +72,9 @@ export const mutations = {
     },
     SET_PAGE_NAME(state, pageName) {
         state.pageName = pageName
+    },
+    SET_NAVIGATION(state, nav) {
+        state.navigations = nav
     }
 }
 
@@ -119,6 +123,10 @@ export const actions = {
 
     setPageName({commit}, pageName) {
         commit('SET_PAGE_NAME', pageName)
+    },
+
+    setNavigations({commit}, nav) {
+        commit('SET_NAVIGATION', nav)
     }
 }
 
@@ -136,4 +144,5 @@ export const getters = {
     getBanners: state => state.banners,
     getServerPing: state => state.ping,
     getPageName: state => state.pageName,
+    getNavigations: state => state.navigations,
 }

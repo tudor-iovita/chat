@@ -170,7 +170,7 @@ export default {
                 this.setUserCallStatus({userId: this.user._id, status: 'No answer'})
                 this.allertConter = 5
                 this.dialogIn = true
-                this.audio.play();
+                // this.audio.play();
                 const timer = setInterval(() => {
                     if (this.allertConter > 0) {
                         this.allertConter--
@@ -219,7 +219,9 @@ export default {
         }),
         acceptRequestToCall() {
             this.setUserCallStatus({userId: this.user._id, status: 'Accepted'})
-            this.acceptCall()
+            this.audio.play()
+            this.accepted = true
+            // this.acceptCall()
         },
         rejectRequestToCall() {
             this.setUserCallStatus({userId: this.user._id, status: 'Refused'})

@@ -207,6 +207,7 @@ export default {
     watch: {
         $route(to, from) {
             this.addUserAction(to)
+            this.setNavigations(to.path)
         },
         async refreshUserData() { // To test this method...
             if (this.dialogList || this.dialogItem) {
@@ -269,6 +270,7 @@ export default {
         messages: 'dialog/getMessages',
         from: 'dialog/getFrom',
         trans: 'getTranslations',
+        navigation: 'getNavigations',
     }),
     async mounted() {
         if (!this.$store.state.chat.cookie && (this.mode === 'employee')) {
@@ -294,6 +296,7 @@ export default {
             setInterlocutorMessageUser: 'dialog/setInterlocutorMessageUser',
             setMessagesAsReaded: 'dialog/setMessagesAsReaded',
             initCall: 'dialog/initCall',
+            setNavigations: 'setNavigations',
         }),
         getInitials(user) {
             const name = user.name

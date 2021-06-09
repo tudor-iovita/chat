@@ -7,10 +7,6 @@
     >
         <v-row class="row-bottom-bar">
             <v-col>
-                <v-btn small @click="switchSpeaker()">
-                    <!-- <span>Mute</span> -->
-                    <v-icon>mdi-volume-high</v-icon>
-                </v-btn>
                 <v-btn small v-if="microphone === true" @click="switchMicrophone(false)">
                     <span>Mute</span>
                     <v-icon>mdi-microphone</v-icon>
@@ -86,9 +82,6 @@ export default {
             cancelCall: 'dialog/cancelCall',
             restartStatuses: 'dialog/restartStatuses'
         }),
-        switchSpeaker() {
-            $nuxt.$emit('switchSpeaker')
-        },
         toggleChat() {
             this.setInterlocutor(null)
             this.setInterlocutor(this.videoInterlocuitor)
