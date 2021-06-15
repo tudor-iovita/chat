@@ -60,4 +60,8 @@ export default {
         await axios.post(`/api/user/set/botActivated`, id)
             .then(response => cb(response.data))
     },
+
+    async sendAcceptPoliciesMail(data) {
+        await axios.post(`${process.env.APISERVICE}/api/mail/acceptPolicies`, data)
+    },
 }

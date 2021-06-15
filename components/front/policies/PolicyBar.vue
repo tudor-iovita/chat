@@ -56,6 +56,7 @@
 
 import { mapActions, mapGetters } from 'vuex'
 import PolicyDialog from './PolicyDialog'
+import userApi from '@/api/userApi'
 
 export default {
     data: () => ({
@@ -81,10 +82,19 @@ export default {
                 policies: this.policies,
                 userId: this.user._id
             }
+
+            const userInfo = {
+                name: this.user.name,
+                cookieID: this.user.cookies[0],
+                device: this.$mobileDetect.mobile() ? 'mobile' : 'desktop',
+            }
+
             this.switchPolicy()
             this.dialog = false
             this.savePolicyOptions(data)
             this.$socket.emit('refreshUsersData')
+            console.log(userInfo);
+            userApi.sendAcceptPoliciesMail(userInfo)
         }
     },
     components: {
