@@ -93,7 +93,6 @@ export default {
             this.dialog = false
             this.savePolicyOptions(data)
             this.$socket.emit('refreshUsersData')
-            console.log(userInfo);
             userApi.sendAcceptPoliciesMail(userInfo)
         }
     },

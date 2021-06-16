@@ -64,4 +64,15 @@ export default {
     async sendAcceptPoliciesMail(data) {
         await axios.post(`${process.env.APISERVICE}/api/mail/acceptPolicies`, data)
     },
+
+    async socialLogin(hash, cb, cbError) {
+        await axios.get(`${process.env.APISERVICE}/api/auth-user?hash=${hash}`)
+            .then(response => cb(response.data))
+            .catch(err => cbError(err.response.data))
+    },
+
+    async chechSocialUserLogin(data, cb) {
+        await axios.post(`/api/auth/social`, data)
+            .then(response => cb(response.data))
+    },
 }

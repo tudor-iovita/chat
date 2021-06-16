@@ -170,7 +170,6 @@ export default {
         this.title = this.trans.PageNames.defaultPageSeoTitle
         this.description = this.trans.PageNames.defaultPageSeoDesc
         this.promotion = await this.promotions.find((promo) => promo.alias == alias.substring(1))
-        console.log(this.promotion);
         this.chatBotMessage = this.trans.General.botMessageTemplate1 + " " + this.promotion.translation.bot_message + '? '+ this.trans.General.botMessageTemplate2
     },
     methods: {
