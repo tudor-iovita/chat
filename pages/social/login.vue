@@ -42,7 +42,7 @@ export default {
                     await this.$auth.loginWith('local', {
                         data: {
                             email: data.email,
-                            password: data.hash,
+                            password: atob(data.hash),
                             type: 'client',
                             cookie: this.user.cookies[0]
                         }
