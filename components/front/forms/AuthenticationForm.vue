@@ -39,7 +39,7 @@
                                 href="https://api.docrom.info/api/login/facebook"
                                 >
                                 <v-icon>mdi-facebook</v-icon>
-                                {{ trans.ContactsAndForms.authFacebookLogin }}
+                                {{ trans.ContactsAndForms.authGoogleLogin }}
                             </v-btn>
                             <v-spacer></v-spacer>
                             <v-btn
@@ -48,7 +48,7 @@
                                 light
                                 >
                                 <v-icon>mdi-google</v-icon>
-                                {{ trans.ContactsAndForms.authGoogleLogin }}
+                                {{ trans.ContactsAndForms.authFacebookLogin }}
                             </v-btn>
                         </v-card-text>
                     </v-card-actions>
@@ -73,7 +73,7 @@
                                 href="https://api.docrom.info/api/login/facebook"
                                 >
                                 <v-icon>mdi-facebook</v-icon>
-                                {{ trans.ContactsAndForms.authFacebookLogin }}
+                                {{ trans.ContactsAndForms.authGoogleLogin }}
                             </v-btn>
                             <v-spacer></v-spacer>
                             <v-btn
@@ -82,7 +82,7 @@
                                 light
                                 >
                                 <v-icon>mdi-google</v-icon>
-                                {{ trans.ContactsAndForms.authGoogleLogin }}
+                                {{ trans.ContactsAndForms.authFacebookLogin }}
                             </v-btn>
                         </v-card-text>
                     </v-card-actions>
