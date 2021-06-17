@@ -35,40 +35,55 @@ export default {
         return {
             userHash: null,
             error: false,
+            logged: false,
+        }
+    },
+    watch: {
+        user() {
+            if (this.user && !this.logged) {
+                this.socialLogin()
+            }
         }
     },
     computed: mapGetters({
         user: 'chat/getUser',
     }),
     mounted() {
-        this.userHash = this.$route.query.user
-        if (!this.userHash) {
-            this.error = true
-        }else{
-            userApi.socialLogin(this.userHash, response => {
-                if (response.data) {
-                    // response = response.data
-                    response.data.guestId = this.user._id
-                    userApi.chechSocialUserLogin(response.data, async data => {
-                        await this.$auth.loginWith('local', {
-                            data: {
-                                email: data.email,
-                                password: atob(data.hash),
-                                type: 'client',
-                                cookie: this.user.cookies[0]
-                            }
-                        })
-                        this.$socket.emit('userJoin', this.$auth.user._id)
-                        this.$router.push('/')
-                    })
-                }else{
-                    this.error = true
-                }
-            }, error => {
-                this.error = true
-            })
+        if (this.user) {
+            this.socialLogin()
         }
     },
+    methods: {
+        socialLogin() {
+            this.userHash = this.$route.query.user
+            if (!this.userHash) {
+                this.error = true
+            }else{
+                userApi.socialLogin(this.userHash, response => {
+                    if (response.data) {
+                        response.data.guestId = this.user._id
+                        userApi.chechSocialUserLogin(response.data, async data => {
+                            await this.$auth.loginWith('local', {
+                                data: {
+                                    email: data.email,
+                                    password: atob(data.hash),
+                                    type: 'client',
+                                    cookie: this.user.cookies[0]
+                                }
+                            })
+                            this.$socket.emit('userJoin', this.$auth.user._id)
+                            this.logged = true
+                            this.$router.push('/')
+                        })
+                    }else{
+                        this.error = true
+                    }
+                }, error => {
+                    this.error = true
+                })
+            }
+        }
+    }
 }
 </script>
 
