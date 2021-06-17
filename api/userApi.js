@@ -67,7 +67,7 @@ export default {
 
     async socialLogin(hash, cb, cbError) {
         await axios.get(`${process.env.APISERVICE}/api/auth-user?hash=${hash}`)
-            .then(response => cb(response.data))
+            .then(response => cb(response))
             .catch(err => cbError(err.response.data))
     },
 

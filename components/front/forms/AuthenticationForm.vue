@@ -36,7 +36,7 @@
                                 class="full-width social-btns"
                                 color="#365899"
                                 dark
-                                @click="facebookLogin()"
+                                href="https://api.docrom.info/api/login/facebook"
                                 >
                                 <v-icon>mdi-facebook</v-icon>
                                 {{ trans.ContactsAndForms.authFacebookLogin }}
@@ -44,7 +44,7 @@
                             <v-spacer></v-spacer>
                             <v-btn
                                 class="full-width social-btns"
-                                @click="googleLogin()"
+                                href="https://api.docrom.info/api/login/google"
                                 light
                                 >
                                 <v-icon>mdi-google</v-icon>
@@ -70,7 +70,7 @@
                                 class="full-width social-btns"
                                 color="#365899"
                                 dark
-                                @click="facebookLogin()"
+                                href="https://api.docrom.info/api/login/facebook"
                                 >
                                 <v-icon>mdi-facebook</v-icon>
                                 {{ trans.ContactsAndForms.authFacebookLogin }}
@@ -78,7 +78,7 @@
                             <v-spacer></v-spacer>
                             <v-btn
                                 class="full-width social-btns"
-                                @click="googleLogin()"
+                                href="https://api.docrom.info/api/login/google"
                                 light
                                 >
                                 <v-icon>mdi-google</v-icon>

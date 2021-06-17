@@ -1,10 +1,20 @@
 <template>
     <main class="margin-top">
         <v-container>
+            <v-row>
+            <v-col>
+                <v-progress-linear
+                    color="primary accent-4"
+                    indeterminate
+                    rounded
+                    height="6"
+                ></v-progress-linear>
+            </v-col>
+            </v-row>
             <v-alert prominent type="error" v-if="error">
                 <v-row align="center">
                     <v-col class="grow">
-                        There is some login errro. Try again!
+                        Login failed. Try again!
                     </v-col>
                     <v-col class="shrink">
                         <v-btn to="/">go home</v-btn>
@@ -36,32 +46,34 @@ export default {
             this.error = true
         }else{
             userApi.socialLogin(this.userHash, response => {
-                response.guestId = this.user._id
-                console.log(response);
-                userApi.chechSocialUserLogin(response, async data => {
-                    await this.$auth.loginWith('local', {
-                        data: {
-                            email: data.email,
-                            password: atob(data.hash),
-                            type: 'client',
-                            cookie: this.user.cookies[0]
-                        }
+                if (response.data) {
+                    response = response.data
+                    response.guestId = this.user._id
+                    userApi.chechSocialUserLogin(response, async data => {
+                        await this.$auth.loginWith('local', {
+                            data: {
+                                email: data.email,
+                                password: atob(data.hash),
+                                type: 'client',
+                                cookie: this.user.cookies[0]
+                            }
+                        })
+                        this.$socket.emit('userJoin', this.$auth.user._id)
+                        this.$router.push('/')
                     })
-                    this.$socket.emit('userJoin', this.$auth.user._id)
-                    this.$router.push('/')
-                })
+                }else{
+                    this.error = true
+                }
             }, error => {
                 this.error = true
             })
         }
-        console.log(this.userHash);
     },
 }
 </script>
 
 <style lang="css" scoped>
 .margin-top{
-    /* min-height: 100vh; */
     margin-top: 150px;
 }
 </style>
