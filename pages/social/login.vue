@@ -47,9 +47,9 @@ export default {
         }else{
             userApi.socialLogin(this.userHash, response => {
                 if (response.data) {
-                    response = response.data
-                    response.guestId = this.user._id
-                    userApi.chechSocialUserLogin(response, async data => {
+                    // response = response.data
+                    response.data.guestId = this.user._id
+                    userApi.chechSocialUserLogin(response.data, async data => {
                         await this.$auth.loginWith('local', {
                             data: {
                                 email: data.email,
