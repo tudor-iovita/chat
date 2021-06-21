@@ -51,7 +51,7 @@
         <v-col>
             <stripe-checkout
                 ref="checkoutRef"
-                mode="subscription"
+                mode="payment"
                 :pk="publishableKey"
                 :line-items="lineItems"
                 :success-url="successURL"
