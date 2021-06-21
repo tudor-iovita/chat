@@ -1,5 +1,6 @@
 const Cart = require('../models/cart')
 const Order = require('../models/order')
+const stripe = require('stripe')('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');
 
 class OrderController {
 
@@ -188,6 +189,42 @@ class OrderController {
         } catch (e) {
             return res.status(404).json({message: 'error'})
         }
+    }
+
+
+    async createStripeProducts() {}
+
+    async addProductsToStripe(req, res) {
+        // try {
+            const { userId, cart } = req.body
+            // const carts = await Cart.find({userId})
+            console.log(cart);
+            const items = []
+            let product = {}
+            let price = {}
+
+            for (var i = 0; i < cart.length; i++) {
+                product = await stripe.products.create({
+                    name: cart[i].service.translation.name,
+                })
+
+                price = await stripe.prices.create({
+                   product: product.id,
+                   unit_amount: parseInt(cart[i].service.price),
+                   currency: 'eur',
+               })
+
+               items.push({
+                   price : price.id,
+                   quantity: parseInt(cart[i].qty),
+               })
+            }
+
+            console.log(items);
+            return res.status(200).json(items)
+        // } catch (e) {
+        //     return res.status(404).json({message: 'error'})
+        // }
     }
 }
 

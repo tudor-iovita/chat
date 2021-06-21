@@ -16,7 +16,10 @@ module.exports = {
         ],
         link: [
             {rel: 'icon', type: 'image/x-icon', href: '/fav.png'}
-        ]
+        ],
+        script: [
+            { src: 'https://js.stripe.com/v3' },
+        ],
     },
     /*
     ** Customize the progress-bar color
@@ -35,6 +38,7 @@ module.exports = {
         {src: '@/plugins/socket', ssr: false},
         {src: '~/plugins/vue-agile'},
         {src: '~/plugins/global.js'},
+        {src: '~/plugins/stripe.js',  mode: 'client'},
     ],
     components: true,
     /*
