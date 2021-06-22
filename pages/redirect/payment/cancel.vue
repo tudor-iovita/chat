@@ -11,6 +11,9 @@
 
 <script>
 export default {
+    mounted(){
+        this.$router.push('/ro/cart')
+    }
 }
 </script>
 

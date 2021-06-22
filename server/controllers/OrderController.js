@@ -210,7 +210,7 @@ class OrderController {
 
                 price = await stripe.prices.create({
                    product: product.id,
-                   unit_amount: parseInt(cart[i].service.price),
+                   unit_amount: parseFloat(cart[i].service.price * 100),
                    currency: 'eur',
                })
 
