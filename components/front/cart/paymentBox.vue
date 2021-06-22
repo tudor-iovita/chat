@@ -47,7 +47,6 @@
                 </v-card-text>
             </v-card>
         </v-col> -->
-
         <v-col>
             <stripe-checkout
                 ref="checkoutRef"
@@ -81,8 +80,8 @@ export default {
                     quantity: 1,
                 },
             ],
-            successURL: 'https://docrom.info/ro/contacts',
-            cancelURL: 'https://docrom.info/ro/about',
+            successURL: 'https://docrom.info/ro/redirect/payment/success',
+            cancelURL: 'https://docrom.info/ro/redirect/payment/cancel',
             validateErrors: null,
             payment: null,
             methods: {
