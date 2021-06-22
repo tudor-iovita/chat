@@ -80,8 +80,8 @@ export default {
                     quantity: 1,
                 },
             ],
-            successURL: 'https://docrom.info/ro/redirect/payment/success',
-            cancelURL: 'https://docrom.info/ro/redirect/payment/cancel',
+            successURL: 'https://docrom.info/redirect/payment/success',
+            cancelURL: 'https://docrom.info/redirect/payment/cancel',
             validateErrors: null,
             payment: null,
             methods: {
