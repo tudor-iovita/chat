@@ -59,7 +59,6 @@
                 />
             <!-- <v-btn @click="submit">test stripe</v-btn> -->
         </v-col>
-
     </v-row>
 </template>
 
@@ -72,6 +71,7 @@ import cartApi from '@/api/cartApi'
 export default {
     data() {
         return {
+            ready: true,
             publishableKey: 'pk_live_51J2zFVFqQHaOvZ90hxwoDQnhXBLNeQET13gpabvTg27OPAynJX4tttToAHufHXquNvCCGg6f8T9ybrRLIvTR4EDP00e25RJMWe',
             loading: false,
             lineItems: [
@@ -99,18 +99,17 @@ export default {
     }),
     mounted() {
         this.$nuxt.$on('valiadatePayment', cb => {
-            if (this.payment === 'card') {
+            if (this.payment === 'card' && this.ready) {
+                this.ready = false
                 cartApi.createStripeProducts({userId: this.$auth.user._id, cart: this.cart}, response => {
                     this.lineItems = response
                     if (this.lineItems) {
                         this.redirectToCheckout()
                     }
-                    console.log(response);
                 })
             }else{
                 this.validatePayments(cb)
             }
-            // this.validatePayments(cb)
         })
     },
     components: { StripeCheckout},
@@ -120,10 +119,6 @@ export default {
             pay: 'cart/pay',
             resetOrder: 'cart/resetOrder'
         }),
-        submit() {
-            // You will be redirected to Stripe's secure checkout page
-            this.$refs.checkoutRef.redirectToCheckout();
-        },
         changePayment(payment) {
             this.resetMethods()
             this.methods[payment] = !this.methods[payment]
@@ -141,7 +136,8 @@ export default {
                 paymentMethod: this.payment,
                 orderId: this.order._id
             }).then(res => {
-                this.$refs.checkoutRef.redirectToCheckout();
+                this.$refs.checkoutRef.redirectToCheckout()
+                this.ready = true
             })
         },
         validatePayments(cb) {

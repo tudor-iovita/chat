@@ -195,10 +195,8 @@ class OrderController {
     async createStripeProducts() {}
 
     async addProductsToStripe(req, res) {
-        // try {
+        try {
             const { userId, cart } = req.body
-            // const carts = await Cart.find({userId})
-            console.log(cart);
             const items = []
             let product = {}
             let price = {}
@@ -219,12 +217,10 @@ class OrderController {
                    quantity: parseInt(cart[i].qty),
                })
             }
-
-            console.log(items);
             return res.status(200).json(items)
-        // } catch (e) {
-        //     return res.status(404).json({message: 'error'})
-        // }
+        } catch (e) {
+            return res.status(404).json({message: 'error'})
+        }
     }
 }
 
