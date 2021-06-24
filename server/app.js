@@ -21,7 +21,7 @@ cron.schedule('*/25 * * * * *', async () => {
     }
 })
 
-cron.schedule('*/60 * * * * *', async () => {
+cron.schedule('0 23 * * *', async () => {
     await actions.removeUserHistories()
 })
 

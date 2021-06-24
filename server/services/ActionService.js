@@ -28,13 +28,7 @@ class ActionService {
                 if (messages.length < 2) {
                     await history.deleteOne({_id: histories[i]._id})
                 }
-                console.log(messages.length);
-                histories[i]
             }
-
-            // console.log(histories, 'nlnl');
-            // console.log(new Date(yesterday), new Date(2012, 7, 14));
-            // console.log('cron removeUserHistories');
         } catch (e) {
             console.log(e)
         }
