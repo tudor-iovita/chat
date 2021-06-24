@@ -165,7 +165,7 @@ export default {
                 {text: 'ID', value: 'id'},
                 {text: 'Name', value: 'name'},
                 {text: 'Cookies', value: 'coookies'},
-                {text: 'Lead', value: 'lead'},
+                {text: 'Lead', value: 'userId.lead'},
                 {text: 'Online', value: 'online'},
                 {text: 'Auth', value: 'auth'},
                 {text: 'Policies', value: 'yes'},

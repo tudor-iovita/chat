@@ -88,34 +88,36 @@
                         </v-list-item-icon>
                     </v-list-item>
                     <hr>
-                    <v-list-item
-                        v-for="user in users"
-                        v-if="!histories.find(history => history.recipientId._id === user._id)"
-                        :key="user.id"
-                        @click="openDialogItem(user)"
-                        class="item-dialog-list"
-                    >
-                        <v-list-item-avatar light>
-                            <v-img
-                                v-if="user.avatar"
-                                :src="`/avatars/${user.avatar}`"
-                            ></v-img>
-                            <v-avatar size="32" v-else light color="#AAA" class="white--text">
-                                {{ getInitials(user) }}
-                            </v-avatar>
-                            <span class="user-online" v-if="user.online"></span>
 
-                        </v-list-item-avatar>
-                        <v-list-item-content>
-                            <v-list-item-title v-text="user.name"></v-list-item-title>
-                            <small class="user-position" v-if="user.position">{{ trans.Team[user.position] }}</small>
-                        </v-list-item-content>
-                        <v-list-item-icon>
-                            <v-icon :color="user.online ? 'deep-purple accent-4' : 'grey'">
-                                mdi-message-outline
-                            </v-icon>
-                        </v-list-item-icon>
-                    </v-list-item>
+                    <div v-if="mode === 'employee'">
+                        <v-list-item
+                            v-for="user in users"
+                            v-if="!histories.find(history => history.recipientId._id === user._id)"
+                            :key="user.id"
+                            @click="openDialogItem(user)"
+                            class="item-dialog-list"
+                            >
+                            <v-list-item-avatar light>
+                                <v-img
+                                    v-if="user.avatar"
+                                    :src="`/avatars/${user.avatar}`"
+                                ></v-img>
+                                <v-avatar size="32" v-else light color="#AAA" class="white--text">
+                                    {{ getInitials(user) }}
+                                </v-avatar>
+                                <span class="user-online" v-if="user.online"></span>
+                            </v-list-item-avatar>
+                            <v-list-item-content>
+                                <v-list-item-title v-text="user.name"></v-list-item-title>
+                                <small class="user-position" v-if="user.position">{{ trans.Team[user.position] }}</small>
+                            </v-list-item-content>
+                            <v-list-item-icon>
+                                <v-icon :color="user.online ? 'deep-purple accent-4' : 'grey'">
+                                    mdi-message-outline
+                                </v-icon>
+                            </v-list-item-icon>
+                        </v-list-item>
+                    </div>
                 </v-list>
             </v-card>
         </v-dialog>

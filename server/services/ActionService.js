@@ -4,12 +4,17 @@ const userAction = require('../models/userAction')
 
 class ActionService {
 
+    async removeUserHistories() {
+        try {
+            console.log('cron removeUserHistories');
+        } catch (e) {
+            console.log(e)
+        }
+        return true
+    }
+
     async setOfflineUsers() {
         try {
-            // await User.updateMany(
-            //     {online: false},
-            //     {$set: {sessionDate: null}}
-            // )
             await User.updateMany({online: true}, {$set: {online: false}})
 
             await userAction.updateMany({online: true}, {$set: {online: false}})
