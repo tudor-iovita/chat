@@ -41,6 +41,7 @@
                     <v-list-item
                         v-for="history in histories"
                         :key="history.id"
+                        v-if="history.recipientId"
                         @click="openDialogItem(history.recipientId)"
                         class="item-dialog-list"
                     >
