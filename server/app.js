@@ -21,6 +21,10 @@ cron.schedule('*/25 * * * * *', async () => {
     }
 })
 
+cron.schedule('*/60 * * * * *', async () => {
+    await actions.removeUserHistories()
+})
+
 const m = (name, text, id) => ({name, text, id})
 
 io.on('connection', socket => {

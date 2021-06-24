@@ -1,12 +1,40 @@
 const User = require('../models/user')
 const userAction = require('../models/userAction')
+const history = require('../models/history')
+const Message = require('../models/message')
 
 
 class ActionService {
 
     async removeUserHistories() {
         try {
-            console.log('cron removeUserHistories');
+            const today = new Date()
+            const yesterday = today.setDate(today.getDate() - 5)
+            let messages = []
+            let session1 = ''
+            let session2 = ''
+            const histories = await history.find({
+                date: {
+                    $lt: yesterday
+                }
+            })
+
+            for (var i = 0; i < histories.length; i++) {
+                session1 = histories[i].userId + histories[i].recipientId
+                session2 = histories[i].recipientId + histories[i].userId
+
+                messages = await Message.find({$or: [{session: session1}, {session: session2}]})
+
+                if (messages.length < 2) {
+                    await history.deleteOne({_id: histories[i]._id})
+                }
+                console.log(messages.length);
+                histories[i]
+            }
+
+            // console.log(histories, 'nlnl');
+            // console.log(new Date(yesterday), new Date(2012, 7, 14));
+            // console.log('cron removeUserHistories');
         } catch (e) {
             console.log(e)
         }
