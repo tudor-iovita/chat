@@ -48,7 +48,6 @@
                     </div>
                     <div class="text-center">
                         <cart-btn v-if="$auth.loggedIn" :user="$auth.user" :service="service"/>
-
                         <v-btn v-else
                                color="secondary medium-width"
                                @click="$nuxt.$emit('open-appointment-form')"

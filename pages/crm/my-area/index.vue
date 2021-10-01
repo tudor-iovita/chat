@@ -87,7 +87,7 @@
 </template>
 
 <script>
-import { Items as Users } from '@/util/user'
+import { Items as Users } from '@/support/user'
 import { mapGetters, mapActions } from 'vuex'
 
 export default {

@@ -33,7 +33,7 @@
 
 <script>
 
-import notes from '@/util/notification';
+import notes from '@/support/notification';
 
 export default {
     data: () => ({

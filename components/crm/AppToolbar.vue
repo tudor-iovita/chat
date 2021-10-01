@@ -80,7 +80,7 @@
 
 import { mapGetters, mapActions } from "vuex"
 import NotificationList from '@/components/crm/widgets/list/NotificationList';
-import Util from '@/util';
+import Support from '@/support';
 
 export default {
     name: 'app-toolbar',
@@ -112,7 +112,7 @@ export default {
             this.$store.commit('toggleDrawer')
         },
         handleFullScreen() {
-            Util.toggleFullScreen();
+            Support.toggleFullScreen();
         },
         async logout() {
             await this.$cookies.remove('crm-token')
